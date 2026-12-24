@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3478f6">
+  <title>আমার ব্যাকআপ</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f3f6fb;
+      color: #172033;
+      font-family: system-ui, Arial, sans-serif;
+    }
+
+    main {
+      width: min(100%, 480px);
+      margin: 24px auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 5px 22px #18243a12;
+    }
+
+    h1 { font-size: 25px; margin: 0 0 6px; }
+    h2 { font-size: 18px; margin: 0 0 16px; }
+    .muted { color: #69758a; font-size: 14px; }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #20b26b;
+    }
+
+    .storage {
+      height: 12px;
+      background: #e8edf5;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+
+    .storage span {
+      display: block;
+      width: 62%;
+      height: 100%;
+      background: #3478f6;
+      border-radius: inherit;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    .item:last-child { border-bottom: 0; }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 15px;
+      background: #3478f6;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:active { transform: scale(.99); }
+
+    #message {
+      min-height: 20px;
+      margin: 12px 0 0;
+      text-align: center;
+      color: #3478f6;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <section class="card">
+      <h1>আমার ব্যাকআপ</h1>
+      <p class="muted">আপনার ব্যাকআপ ড্যাশবোর্ড</p>
+      <div class="status">
+        <span class="dot"></span>
+        <strong>সব ঠিক আছে</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>স্টোরেজ</h2>
+      <strong>6.2 GB <span class="muted">/ 10 GB ব্যবহৃত</span></strong>
+      <div class="storage"><span></span></div>
+      <p class="muted">62% ব্যবহার হয়েছে</p>
+    </section>
+
+    <section class="card">
+      <h2>ব্যাকআপের ধরন</h2>
+      <div class="item"><span>📷 ছবি</span><strong>চালু</strong></div>
+      <div class="item"><span>🎥 ভিডিও</span><strong>চালু</strong></div>
+      <div class="item"><span>📄 ডকুমেন্ট</span><strong>চালু</strong></div>
+      <div class="item"><span>👤 কন্টাক্ট</span><strong>বন্ধ</strong></div>
+    </section>
+
+    <section class="card">
+      <h2>সর্বশেষ ব্যাকআপ</h2>
+      <p class="muted">আজ, সকাল ১০:৩০</p>
+      <button id="backupButton">এখনই ব্যাকআপ</
