@@ -1,128 +1,280 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#3478f6">
-  <title>আমার ব্যাকআপ</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 20px;
-      background: #f3f6fb;
-      color: #172033;
-      font-family: system-ui, Arial, sans-serif;
-    }
-
-    main {
-      width: min(100%, 480px);
-      margin: 24px auto;
-    }
-
-    .card {
-      background: white;
-      border-radius: 20px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 5px 22px #18243a12;
-    }
-
-    h1 { font-size: 25px; margin: 0 0 6px; }
-    h2 { font-size: 18px; margin: 0 0 16px; }
-    .muted { color: #69758a; font-size: 14px; }
-
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #20b26b;
-    }
-
-    .storage {
-      height: 12px;
-      background: #e8edf5;
-      border-radius: 20px;
-      overflow: hidden;
-      margin: 12px 0 8px;
-    }
-
-    .storage span {
-      display: block;
-      width: 62%;
-      height: 100%;
-      background: #3478f6;
-      border-radius: inherit;
-    }
-
-    .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 13px 0;
-      border-bottom: 1px solid #edf0f5;
-    }
-
-    .item:last-child { border-bottom: 0; }
-
-    button {
-      width: 100%;
-      border: 0;
-      border-radius: 13px;
-      padding: 15px;
-      background: #3478f6;
-      color: white;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button:active { transform: scale(.99); }
-
-    #message {
-      min-height: 20px;
-      margin: 12px 0 0;
-      text-align: center;
-      color: #3478f6;
-      font-size: 14px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junied Note book</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#172033;font-family:Arial,sans-serif}
+.app{max-width:460px;margin:auto;min-height:100vh;background:white;padding-bottom:30px}
+header{background:linear-gradient(120deg,#2878e5,#20a66a);color:white;padding:22px;font-size:21px;font-weight:bold}
+main{padding:20px}
+h2{font-size:21px}
+p{color:#718096;font-size:13px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:7px 0 14px}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px}
+.primary{background:#2878e5;color:white;width:100%;font-weight:bold}
+.roles,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.role,.option{background:white;border:1px solid #ddd;color:#172033}
+.role.active,.option.active{border:2px solid #2878e5;background:#edf5ff;color:#2878e5}
+.role{padding:15px 3px;font-size:12px}
+.hidden{display:none!important}
+.photo{text-align:center;margin:15px}
+.avatar{width:65px;height:65px;border-radius:50%;background:#eaf2ff;margin:auto;display:grid;place-items:center;font-size:27px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.balance{background:linear-gradient(120deg,#2878e5,#20a66a);color:white;padding:20px;border-radius:15px;margin:15px 0}
+.balance strong{font-size:30px;display:block;margin:8px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{padding:15px;border:1px solid #e5ebf2;border-radius:12px}
+.card b{display:block;font-size:20px;margin-top:7px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.menu button{text-align:left;background:#f1f6ff;color:#172033;padding:17px}
+.menu b{display:block;margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.work{padding:12px;border:1px solid #eee;border-radius:10px;margin:9px 0;font-size:13px}
+.green{color:#20a66a}
+</style>
 </head>
-
 <body>
-  <main>
-    <section class="card">
-      <h1>আমার ব্যাকআপ</h1>
-      <p class="muted">আপনার ব্যাকআপ ড্যাশবোর্ড</p>
-      <div class="status">
-        <span class="dot"></span>
-        <strong>সব ঠিক আছে</strong>
-      </div>
-    </section>
+<div class="app">
+<header>📘 Junied Note book</header>
+<main>
 
-    <section class="card">
-      <h2>স্টোরেজ</h2>
-      <strong>6.2 GB <span class="muted">/ 10 GB ব্যবহৃত</span></strong>
-      <div class="storage"><span></span></div>
-      <p class="muted">62% ব্যবহার হয়েছে</p>
-    </section>
+<!-- PROFILE -->
+<section id="signup">
+<h2>প্রোফাইল তৈরি করুন</h2>
+<p>আপনার তথ্য দিয়ে অ্যাকাউন্ট তৈরি করুন</p>
 
-    <section class="card">
-      <h2>ব্যাকআপের ধরন</h2>
-      <div class="item"><span>📷 ছবি</span><strong>চালু</strong></div>
-      <div class="item"><span>🎥 ভিডিও</span><strong>চালু</strong></div>
-      <div class="item"><span>📄 ডকুমেন্ট</span><strong>চালু</strong></div>
-      <div class="item"><span>👤 কন্টাক্ট</span><strong>বন্ধ</strong></div>
-    </section>
+<div class="photo">
+<div class="avatar" id="avatar">👤</div>
+<input type="file" id="photo" accept="image/*">
+</div>
 
-    <section class="card">
-      <h2>সর্বশেষ ব্যাকআপ</h2>
-      <p class="muted">আজ, সকাল ১০:৩০</p>
-      <button id="backupButton">এখনই ব্যাকআপ</
+<label>আপনার নাম</label>
+<input id="name" placeholder="আপনার নাম">
+
+<label>Gmail</label>
+<input id="email" type="email" placeholder="example@gmail.com">
+
+<label>Password</label>
+<input id="password" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
+
+<label>আপনার কাজ নির্বাচন করুন</label>
+<div class="roles">
+<button class="role" onclick="selectRole(this,'অফার ম্যান')">👞<br>অফার ম্যান</button>
+<button class="role" onclick="selectRole(this,'সোল ম্যান')">🥿<br>সোল ম্যান</button>
+<button class="role" onclick="selectRole(this,'ফিটিং ম্যান')">🔧<br>ফিটিং ম্যান</button>
+</div>
+
+<button class="primary" style="margin-top:20px" onclick="register()">প্রোফাইল তৈরি করুন</button>
+<p>আগে অ্যাকাউন্ট আছে? <a href="#" onclick="show('login')">লগইন</a></p>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="hidden">
+<h2>লগইন</h2>
+<input id="le" placeholder="Gmail">
+<input id="lp" type="password" placeholder="Password">
+<button class="primary" onclick="login()">লগইন করুন</button>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+<div class="row">
+<div style="display:flex;gap:10px;align-items:center">
+<div class="avatar" id="dashAvatar" style="width:45px;height:45px">👤</div>
+<div><b id="dashName"></b><p id="dashRole"></p></div>
+</div>
+<button onclick="logout()">Logout</button>
+</div>
+
+<h2>ড্যাশবোর্ড</h2>
+<div class="balance">
+ছোট্ট আপনার বর্তমান ব্যালেন্স
+<strong id="balance">৳০</strong>
+নিট পাওনা
+</div>
+
+<div class="cards">
+<div class="card">মোট মজুরি<b id="gross">৳০</b></div>
+<div class="card">মোট খরচ<b id="expense">৳০</b></div>
+<div class="card">মোট কাজ<b id="quantity">০ ডজন</b></div>
+<div class="card">এই মাসের কাজ<b id="monthly">০ ডজন</b></div>
+</div>
+
+<div class="menu">
+<button onclick="show('work')">➕<b>কাজ যোগ করুন</b></button>
+<button onclick="history()">📋<b>কাজের হিসাব</b></button>
+<button onclick="report()">📊<b>মাসিক রিপোর্ট</b></button>
+<button onclick="show('profile')">👤<b>প্রোফাইল</b></button>
+</div>
+<div id="recent"></div>
+</section>
+
+<!-- ADD WORK -->
+<section id="work" class="hidden">
+<div class="row"><h2>কাজ যোগ করুন</h2><button onclick="home()">ফিরে যান</button></div>
+<p id="question"></p>
+
+<label>কাজের পরিমাণ (ডজন)</label>
+<div class="grid" id="dozens"></div>
+
+<label style="display:block;margin-top:18px">মজুরি কত টাকা?</label>
+<div class="grid" id="wages"></div>
+
+<label style="display:block;margin-top:18px">কোনো খরচ আছে কি?</label>
+<div class="grid" id="costs"></div>
+
+<label style="display:block;margin-top:18px">তারিখ</label>
+<input type="date" id="date">
+
+<label>নোট (ঐচ্ছিক)</label>
+<input id="note" placeholder="কাজের বিবরণ">
+
+<div class="card">
+<div class="row">মজুরি <b id="wageTotal">৳০</b></div>
+<div class="row">খরচ <b id="costTotal">৳০</b></div>
+<hr>
+<div class="row">নিট পাওনা <b class="green" id="net">৳০</b></div>
+</div>
+<button class="primary" onclick="saveWork()">সেভ করুন</button>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="hidden">
+<div class="row"><h2>কাজের হিসাব</h2><button onclick="home()">ফিরে যান</button></div>
+<div id="historyList"></div>
+</section>
+
+<!-- REPORT -->
+<section id="report" class="hidden">
+<div class="row"><h2>মাসিক রিপোর্ট</h2><button onclick="home()">ফিরে যান</button></div>
+<input type="month" id="month" onchange="report()">
+<div class="card">
+<div class="row">মোট কাজ <b id="rd">০ ডজন</b></div>
+<div class="row">মোট মজুরি <b id="rw">৳০</b></div>
+<div class="row">মোট খরচ <b id="re">৳০</b></div>
+<hr>
+<div class="row">নিট পাওনা <b id="rn" class="green">৳০</b></div>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="hidden">
+<div class="row"><h2>আমার প্রোফাইল</h2><button onclick="home()">ফিরে যান</button></div>
+<div class="photo"><div class="avatar" id="profileAvatar">👤</div></div>
+<h3 id="profileName"></h3>
+<p id="profileRole"></p>
+<p id="profileEmail"></p>
+</section>
+
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let role='',photo='',qty=0,wage=0,cost=0;
+
+function show(id){
+['signup','login','dashboard','work','history','report','profile']
+.forEach(x=>$(x).classList.toggle('hidden',x!==id));
+}
+function selectRole(btn,r){
+document.querySelectorAll('.role').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');role=r;
+}
+$('photo').onchange=e=>{
+let f=e.target.files[0];if(!f)return;
+let reader=new FileReader();
+reader.onload=()=>{photo=reader.result;$('avatar').innerHTML='<img src="'+photo+'">'};
+reader.readAsDataURL(f);
+};
+
+function register(){
+let p={
+name:$('name').value.trim(),
+email:$('email').value.trim().toLowerCase(),
+password:$('password').value,
+role,photo
+};
+if(!p.name||!p.email||!p.password||!role)return alert('সব তথ্য পূরণ করুন');
+if(!/^[^\s@]+@gmail\.com$/.test(p.email))return alert('সঠিক Gmail দিন');
+if(p.password.length<6)return alert('Password কমপক্ষে ৬ অক্ষরের দিন');
+localStorage.setItem('juniedProfile',JSON.stringify(p));
+openDashboard();
+}
+function login(){
+let p=JSON.parse(localStorage.getItem('juniedProfile')||'null');
+if(!p)return alert('আগে প্রোফাইল তৈরি করুন');
+if($('le').value.trim().toLowerCase()!==p.email||$('lp').value!==p.password)return alert('Gmail অথবা Password ভুল');
+openDashboard();
+}
+function logout(){show('login')}
+function profile(){let p=getP();$('profileName').textContent=p.name;$('profileRole').textContent=p.role;$('profileEmail').textContent=p.email;$('profileAvatar').innerHTML=p.photo?'<img src="'+p.photo+'">':'👤';show('profile')}
+function getP(){return JSON.parse(localStorage.getItem('juniedProfile')||'null')}
+function getW(){return JSON.parse(localStorage.getItem('juniedWorks')||'[]')}
+function setW(a){localStorage.setItem('juniedWorks',JSON.stringify(a))}
+function openDashboard(){
+let p=getP();
+$('dashName').textContent=p.name;$('dashRole').textContent=p.role;
+$('dashAvatar').innerHTML=p.photo?'<img src="'+p.photo+'">':'👤';
+update();show('dashboard');
+}
+function home(){update();show('dashboard')}
+function money(n){return '৳'+Number(n).toLocaleString('en-US')}
+function update(){
+let a=getW(),g=a.reduce((s,x)=>s+x.wage,0),c=a.reduce((s,x)=>s+x.cost,0),q=a.reduce((s,x)=>s+x.qty,0);
+let m=new Date().toISOString().slice(0,7);
+let mq=a.filter(x=>x.date.slice(0,7)===m).reduce((s,x)=>s+x.qty,0);
+$('balance').textContent=money(g-c);$('gross').textContent=money(g);
+$('expense').textContent=money(c);$('quantity').textContent=q+' ডজন';$('monthly').textContent=mq+' ডজন';
+$('recent').innerHTML='<h3>সাম্প্রতিক কাজ</h3>'+(a.slice().reverse().slice(0,3).map(workHTML).join('')||'<p>এখনো কোনো কাজ যোগ করা হয়নি</p>');
+}
+function makeOptions(id,arr,selected,fn,suffix=''){
+$(id).innerHTML='';
+arr.forEach(n=>{
+let b=document.createElement('button');b.className='option'+(n===selected?' active':'');
+b.textContent=n+suffix;
+b.onclick=()=>{fn(n);makeOptions(id,arr,n,fn,suffix);preview()};
+$(id).appendChild(b);
+});
+}
+function openWork(){
+let p=getP();qty=0;wage=0;cost=0;
+$('question').textContent=p.role==='অফার ম্যান'?'আজকে আপনি কয় ডজন অফার তৈরি করেছেন?':p.role==='সোল ম্যান'?'আজকে আপনি কয় ডজন মাল বসিয়েছেন?':'আজকে আপনি কয় ডজন মাল ফিটিং করেছেন?';
+$('date').value=new Date().toISOString().slice(0,10);
+makeOptions('dozens',[5,6,10,15,20,25,30],0,n=>qty=n,' ডজন');
+makeOptions('wages',[400,500,600,700,800,900,1000,1200,1500,2000,2500,3000],0,n=>wage=n,'৳');
+makeOptions('costs',[0,100,150,200,300,400,500,600,800,1000,1500,2000,2500,3000],0,n=>cost=n,'৳');
+preview();show('work');
+}
+function preview(){
+$('wageTotal').textContent=money(wage);$('costTotal').textContent=money(cost);$('net').textContent=money(wage-cost);
+}
+function saveWork(){
+if(!qty)return alert('কাজের পরিমাণ নির্বাচন করুন');
+if(!wage)return alert('মজুরি নির্বাচন করুন');
+let a=getW(),p=getP();
+a.push({qty,wage,cost,date:$('date').value,type:p.role,note:$('note').value});
+setW(a);home();alert('কাজ সফলভাবে সেভ হয়েছে');
+}
+function workHTML(x){
+return '<div class="work"><div class="row"><b>'+x.qty+' ডজন · '+x.type+'</b><b class="green">'+money(x.wage-x.cost)+'</b></div><p>'+x.date+' · মজুরি '+money(x.wage)+' · খরচ '+money(x.cost)+'</p></div>';
+}
+function history(){
+$('historyList').innerHTML=getW().slice().reverse().map(workHTML).join('')||'<p>কোনো কাজ নেই</p>';
+show('history');
+}
+function report(){
+let m=$('month').value||new Date().toISOString().slice(0,7);$('month').value=m;
+let a=getW().filter(x=>x.date.slice(0,7)===m);
+let q=a.reduce((s,x)=>s+x.qty,0),g=a.reduce((s,x)=>s+x.wage,0),c=a.reduce((s,x)=>s+x.cost,0);
+$('rd').textContent=q+' ডজন';$('rw').textContent=money(g);$('re').textContent=money(c);$('rn').textContent=money(g-c);
+show('report');
+}
+if(getP())show('login');
+</script>
+</body>
+</html>
