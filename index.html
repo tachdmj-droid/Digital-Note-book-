@@ -9,54 +9,46 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--blue:#2563eb;--green:#16a36a;--bg:#f3f6fb;--dark:#172033;--muted:#778197}
 body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--dark);padding-bottom:88px}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
 .hidden{display:none!important}
 header{background:linear-gradient(135deg,#155eef,#3478f6);color:white;padding:23px 19px 27px;border-radius:0 0 27px 27px}
 .top{display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:19px;font-weight:800}
-.sub{font-size:12px;opacity:.85;margin-top:5px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;font-size:21px}
+.brand{font-size:19px;font-weight:800}.sub{font-size:12px;opacity:.85;margin-top:5px}
+.avatar{width:43px;height:43px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;font-size:20px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
 .balance-label{font-size:13px;opacity:.9;margin-top:27px}
 .balance{font-size:34px;font-weight:800;margin-top:5px}
-.currency{font-size:15px}
 main{padding:18px 15px;max-width:600px;margin:auto}
 .card{background:white;border-radius:19px;padding:17px;margin-bottom:15px;box-shadow:0 5px 20px #17203309}
 .section-title{font-size:16px;font-weight:800;margin-bottom:14px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat{padding:15px;border-radius:16px;background:#f7f9ff}
-.stat-icon{font-size:22px}
-.stat-label{font-size:12px;color:var(--muted);margin-top:10px}
+.stat-icon{font-size:22px}.stat-label{font-size:12px;color:var(--muted);margin-top:10px}
 .stat-value{font-size:20px;font-weight:800;margin-top:5px}
 .green{color:var(--green)}.blue{color:var(--blue)}.red{color:#e05252}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .quick button{background:#f3f7ff;border-radius:15px;padding:15px 5px;color:var(--dark)}
-.quick span{font-size:24px;display:block;margin-bottom:8px}
-.quick small{font-size:11px;font-weight:700}
+.quick span{font-size:24px;display:block;margin-bottom:8px}.quick small{font-size:11px;font-weight:700}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .muted{color:var(--muted);font-size:12px}
-.work-item{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #edf0f5}
+.work-item{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #edf0f5;gap:8px}
 .work-item:last-child{border:0}
-.work-name{font-weight:700;font-size:14px}
-.work-date{font-size:11px;color:var(--muted);margin-top:5px}
+.work-name{font-weight:700;font-size:14px}.work-date{font-size:11px;color:var(--muted);margin-top:5px}
 .work-money{font-weight:800;color:var(--green);font-size:14px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;align-items:center;padding:9px 5px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #17203312;z-index:10}
 .nav-btn{background:none;color:#929bad;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:55px}
-.nav-btn .ico{font-size:21px}
-.nav-btn.active{color:var(--blue);font-weight:800}
+.nav-btn .ico{font-size:21px}.nav-btn.active{color:var(--blue);font-weight:800}
 .add-nav{width:53px;height:53px;border-radius:18px;background:linear-gradient(135deg,#2563eb,#16a36a);color:white;font-size:31px;margin-top:-30px;box-shadow:0 5px 14px #2563eb55}
 .page-title{font-size:21px;font-weight:800;margin:8px 0 17px}
-.field{margin-bottom:15px}
-.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.field{margin-bottom:15px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
 .field select,.field input{width:100%;padding:14px;border:1px solid #e1e7f0;border-radius:12px;background:#fbfcff;color:var(--dark);outline:none}
 .field select:focus,.field input:focus{border-color:var(--blue)}
 .primary{width:100%;padding:15px;border-radius:13px;background:linear-gradient(100deg,#2563eb,#16a36a);color:white;font-weight:800;font-size:15px}
 .secondary{padding:10px 14px;border-radius:10px;background:#edf3ff;color:var(--blue);font-weight:700}
 .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .report-box{background:#f4f7fc;border-radius:14px;padding:15px}
-.report-box small{color:var(--muted);font-size:12px}
-.report-box h3{margin-top:8px;font-size:20px}
-.profile-photo{width:75px;height:75px;border-radius:50%;object-fit:cover;background:#edf3ff}
+.report-box small{color:var(--muted);font-size:12px}.report-box h3{margin-top:8px;font-size:20px}
+.empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:13px}
 .auth-wrap{max-width:440px;margin:35px auto;padding:20px}
 .auth-card{background:white;padding:24px;border-radius:22px;box-shadow:0 8px 30px #17203310}
 .auth-card h2{text-align:center;margin:12px 0 6px}
@@ -64,7 +56,32 @@ main{padding:18px 15px;max-width:600px;margin:auto}
 .role-option{padding:13px;border:1px solid #e1e7f0;border-radius:12px;background:white;text-align:left}
 .role-option.selected{border:2px solid var(--blue);background:#eff5ff}
 .notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
-.empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:13px}
+.photo-preview{width:95px;height:95px;border-radius:50%;object-fit:cover;background:#edf3ff;border:3px solid #e7efff}
+.report-detail{width:100%;border-collapse:collapse;margin-top:15px;font-size:12px}
+.report-detail th,.report-detail td{border:1px solid #dce3ed;padding:8px;text-align:left}
+.report-detail th{background:#eef4ff}
+#reportPrint{display:none}
+
+/* A4 রিপোর্ট প্রিন্ট */
+@page{size:A4;margin:14mm}
+@media print{
+ body{background:white!important;padding:0!important}
+ body *{visibility:hidden!important}
+ #reportPrint,#reportPrint *{visibility:visible!important}
+ #reportPrint{display:block!important;position:absolute;left:0;top:0;width:100%;color:#172033;font-family:Arial,"Noto Sans Bengali",sans-serif}
+ .print-head{text-align:center;border-bottom:2px solid #2563eb;padding-bottom:14px;margin-bottom:18px}
+ .print-head h1{font-size:23px;color:#155eef;margin-bottom:6px}
+ .print-head p{font-size:12px;color:#555}
+ .print-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+ .print-box{border:1px solid #dce3ed;padding:12px;border-radius:7px}
+ .print-box small{font-size:11px;color:#555}
+ .print-box strong{display:block;font-size:18px;margin-top:6px}
+ #reportPrint h3{font-size:14px;margin:20px 0 8px}
+ #reportPrint table{width:100%;border-collapse:collapse;font-size:10px}
+ #reportPrint th,#reportPrint td{border:1px solid #cbd5e1;padding:7px;text-align:left}
+ #reportPrint th{background:#edf3ff!important}
+ .print-footer{margin-top:35px;display:flex;justify-content:space-between;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -104,7 +121,7 @@ main{padding:18px 15px;max-width:600px;margin:auto}
    <div class="avatar" id="headAvatar">👤</div>
   </div>
   <div class="balance-label">বর্তমান মোট আয় (খরচ বাদে)</div>
-  <div class="balance"><span class="currency">৳</span> <span id="balance">0</span></div>
+  <div class="balance">৳ <span id="balance">0</span></div>
  </header>
 
  <main>
@@ -115,7 +132,6 @@ main{padding:18px 15px;max-width:600px;margin:auto}
     <div class="card"><div class="stat-icon">👞</div><div class="stat-label">মোট কাজ</div><div class="stat-value blue" id="totalDozen">০ ডজন</div></div>
     <div class="card"><div class="stat-icon">📅</div><div class="stat-label">এই মাসে কাজ</div><div class="stat-value" id="monthDozen">০ ডজন</div></div>
    </div>
-
    <div class="card">
     <div class="section-title">⚡ দ্রুত কাজ</div>
     <div class="quick">
@@ -124,7 +140,6 @@ main{padding:18px 15px;max-width:600px;margin:auto}
      <button onclick="showPage('historyPage')"><span>📋</span><small>কাজের তালিকা</small></button>
     </div>
    </div>
-
    <div class="card">
     <div class="row"><div class="section-title">সাম্প্রতিক কাজ</div><button class="secondary" onclick="showPage('historyPage')">সব দেখুন</button></div>
     <div id="recentList"></div>
@@ -134,9 +149,8 @@ main{padding:18px 15px;max-width:600px;margin:auto}
   <section id="addPage" class="hidden">
    <div class="page-title">➕ নতুন কাজ যোগ করুন</div>
    <div class="card">
-    <div class="field"><label id="workQuestion">আজকে আপনি কয় ডজন কাজ করেছেন?</label>
-     <select id="qty"></select>
-    </div>
+    <div class="field"><label id="workQuestion">আজকে আপনি কয় ডজন কাজ করেছেন?</label><select id="qty"></select></div>
+    <div class="field"><label>অফার / কাজের নাম</label><input id="offerName" placeholder="যেমন: কালো অফার, সাদা অফার"></div>
     <div class="field"><label>আজকের মজুরি (টাকা)</label><select id="wage"></select></div>
     <div class="field"><label>আজকের খরচ (টাকা)</label><select id="cost"></select></div>
     <div class="field"><label>কাজের তারিখ</label><input type="date" id="workDate"></div>
@@ -155,11 +169,18 @@ main{padding:18px 15px;max-width:600px;margin:auto}
    <div class="card">
     <div class="field"><label>মাস নির্বাচন করুন</label><input type="month" id="reportMonth" onchange="render()"></div>
     <div class="report-grid">
+     <div class="report-box"><small>মোট কাজের এন্ট্রি</small><h3 id="rEntries">০</h3></div>
      <div class="report-box"><small>মোট কাজ</small><h3 id="rDozen">০ ডজন</h3></div>
      <div class="report-box"><small>মোট মজুরি</small><h3 class="green" id="rWage">৳০</h3></div>
      <div class="report-box"><small>মোট খরচ</small><h3 class="red" id="rCost">৳০</h3></div>
-     <div class="report-box"><small>অবশিষ্ট টাকা</small><h3 class="blue" id="rBalance">৳০</h3></div>
+     <div class="report-box" style="grid-column:1/-1"><small>অবশিষ্ট টাকা</small><h3 class="blue" id="rBalance">৳০</h3></div>
     </div>
+    <button class="primary" style="margin-top:16px" onclick="downloadReport()">📄 A4 রিপোর্ট ডাউনলোড / প্রিন্ট</button>
+    <p class="notice">রিপোর্টটি A4 কাগজের মাপে তৈরি হবে। প্রিন্ট অপশনে গিয়ে “Save as PDF” নির্বাচন করে ফোনে PDF হিসেবে রাখতে পারবে।</p>
+   </div>
+   <div class="card">
+    <div class="section-title">এই মাসে কী কী কাজ করেছ</div>
+    <div id="monthlyWorkList"></div>
    </div>
   </section>
 
@@ -167,9 +188,39 @@ main{padding:18px 15px;max-width:600px;margin:auto}
    <div class="page-title">👤 আমার প্রোফাইল</div>
    <div class="card" style="text-align:center">
     <div id="profileAvatar" style="font-size:50px;margin:10px">👤</div>
-    <h3 id="profileName"></h3><p class="muted" id="profileEmail"></p>
+    <h3 id="profileName"></h3>
+    <p class="muted" id="profileEmail"></p>
     <p style="margin-top:12px;font-weight:700" id="profileRole"></p>
-    <button class="secondary" style="margin-top:20px" onclick="logout()">লগআউট</button>
+    <p class="muted" style="margin-top:7px" id="profileBlood"></p>
+    <button class="primary" style="margin-top:20px" onclick="toggleEdit()">✏️ প্রোফাইল এডিট করুন</button>
+    <button class="secondary" style="margin-top:12px" onclick="logout()">লগআউট</button>
+   </div>
+
+   <div id="editProfile" class="card hidden">
+    <div class="section-title">✏️ প্রোফাইল পরিবর্তন</div>
+    <div style="text-align:center;margin-bottom:18px">
+     <img id="editPhotoPreview" class="photo-preview" src="" alt="Profile photo">
+     <div class="field" style="margin-top:12px;text-align:left">
+      <label>প্রোফাইল ছবি</label>
+      <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)">
+     </div>
+    </div>
+    <div class="field"><label>আপনার নাম</label><input id="editName" placeholder="নাম"></div>
+    <div class="field"><label>Gmail</label><input id="editEmail" type="email" placeholder="Gmail"></div>
+    <div class="field"><label>আপনার কাজের ধরন</label>
+     <select id="editRole">
+      <option>অফার ম্যান</option><option>সোল ম্যান</option><option>ফিটিং ম্যান</option>
+     </select>
+    </div>
+    <div class="field"><label>রক্তের গ্রুপ</label>
+     <select id="editBlood">
+      <option value="">রক্তের গ্রুপ নির্বাচন করুন</option>
+      <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+      <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+     </select>
+    </div>
+    <button class="primary" onclick="saveProfile()">✓ পরিবর্তন সেভ করুন</button>
+    <button class="secondary" style="width:100%;margin-top:10px" onclick="toggleEdit()">বাতিল</button>
    </div>
   </section>
  </main>
@@ -183,11 +234,11 @@ main{padding:18px 15px;max-width:600px;margin:auto}
  </nav>
 </div>
 
+<div id="reportPrint"></div>
+
 <script>
 const $=id=>document.getElementById(id);
-let selectedRole="অফার ম্যান";
-let profile=null;
-let works=[];
+let selectedRole="অফার ম্যান",profile=null,works=[],newPhoto=null;
 
 function today(){
  const d=new Date();
@@ -195,25 +246,23 @@ function today(){
 }
 function currentMonth(){return today().slice(0,7)}
 function money(n){return "৳"+Number(n||0).toLocaleString("en-US")}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 function chooseRole(btn){
  selectedRole=btn.dataset.role;
  document.querySelectorAll(".role-option").forEach(b=>b.classList.remove("selected"));
  btn.classList.add("selected");
 }
-function showLogin(){
- $("signupFields").classList.add("hidden");$("loginFields").classList.remove("hidden");
-}
-function showSignup(){
- $("loginFields").classList.add("hidden");$("signupFields").classList.remove("hidden");
-}
+function showLogin(){$("signupFields").classList.add("hidden");$("loginFields").classList.remove("hidden")}
+function showSignup(){$("loginFields").classList.add("hidden");$("signupFields").classList.remove("hidden")}
 function register(){
  const name=$("regName").value.trim(),email=$("regEmail").value.trim().toLowerCase(),pass=$("regPass").value;
  if(!name||!email||!pass)return alert("সব তথ্য পূরণ করুন");
  if(localStorage.getItem("juniedProfile"))return alert("এই ডিভাইসে অ্যাকাউন্ট আছে। লগইন করুন।");
- profile={name,email,password:pass,role:selectedRole};
+ profile={name,email,password:pass,role:selectedRole,blood:"",photo:""};
  localStorage.setItem("juniedProfile",JSON.stringify(profile));
- localStorage.setItem("juniedWorks",JSON.stringify([]));
- startApp();
+ localStorage.setItem("juniedWorks",JSON.stringify([]));startApp();
 }
 function login(){
  const saved=JSON.parse(localStorage.getItem("juniedProfile")||"null");
@@ -227,33 +276,26 @@ function startApp(){
  works=JSON.parse(localStorage.getItem("juniedWorks")||"[]");
  $("auth").classList.add("hidden");$("app").classList.remove("hidden");
  $("welcome").textContent="স্বাগতম, "+profile.name;
- $("headAvatar").textContent="👤";
- $("profileName").textContent=profile.name;
- $("profileEmail").textContent=profile.email;
- $("profileRole").textContent="কাজ: "+profile.role;
  $("workQuestion").textContent=profile.role==="অফার ম্যান"?"আজকে আপনি কয় ডজন অফার তৈরি করেছেন?":profile.role==="সোল ম্যান"?"আজকে আপনি কয় ডজন মাল বসিয়েছেন?":"আজকে আপনি কয় ডজন মাল ফিটিং করেছেন?";
  $("workDate").value=today();$("reportMonth").value=currentMonth();
- fillOptions();render();
+ fillOptions();updateProfileView();render();
 }
 function fillOptions(){
  $("qty").innerHTML="";
  for(let i=5;i<=30;i++)$("qty").add(new Option(i+" ডজন",i));
- $("wage").innerHTML="";
- $("wage").add(new Option("মজুরি নির্বাচন করুন",""));
+ $("wage").innerHTML='<option value="">মজুরি নির্বাচন করুন</option>';
  for(let i=100;i<=3000;i+=100)$("wage").add(new Option(money(i),i));
- $("cost").innerHTML="";
- $("cost").add(new Option("০ টাকা (কোনো খরচ নেই)",0));
+ $("cost").innerHTML='<option value="0">০ টাকা (কোনো খরচ নেই)</option>';
  for(let i=100;i<=3000;i+=100)$("cost").add(new Option(money(i),i));
 }
 function saveWork(){
  const qty=Number($("qty").value),wage=Number($("wage").value),cost=Number($("cost").value);
- const date=$("workDate").value;
+ const date=$("workDate").value,offerName=$("offerName").value.trim();
  if(!qty||!wage||!date)return alert("ডজন, মজুরি ও তারিখ নির্বাচন করুন");
- works.push({qty,wage,cost,date,note:$("note").value,type:profile.role});
+ works.push({qty,wage,cost,date,note:$("note").value,offerName,type:profile.role});
  localStorage.setItem("juniedWorks",JSON.stringify(works));
- $("note").value="";$("workDate").value=today();
- render();showPage("homePage");
- alert("আপনার কাজের হিসাব সেভ হয়েছে ✓");
+ $("note").value="";$("offerName").value="";$("workDate").value=today();
+ render();showPage("homePage");alert("আপনার কাজের হিসাব সেভ হয়েছে ✓");
 }
 function showPage(page,btn){
  ["homePage","addPage","historyPage","reportPage","profilePage"].forEach(p=>$(p).classList.add("hidden"));
@@ -262,17 +304,16 @@ function showPage(page,btn){
  if(btn&&btn.classList.contains("nav-btn"))btn.classList.add("active");
  else{
   const map={homePage:0,historyPage:1,reportPage:3,profilePage:4};
-  const index=map[page];
-  if(index!==undefined)document.querySelectorAll(".nav-btn")[index].classList.add("active");
+  if(map[page]!==undefined)document.querySelectorAll(".nav-btn")[map[page]].classList.add("active");
  }
  if(page==="addPage")$("workDate").value=today();
- render();
- window.scrollTo(0,0);
+ if(page==="profilePage")updateProfileView();
+ render();window.scrollTo(0,0);
 }
 function itemHTML(w,index){
  return `<div class="work-item">
- <div><div class="work-name">👞 ${w.qty} ডজন কাজ</div>
- <div class="work-date">${w.date} · ${w.type||""}</div>
+ <div><div class="work-name">👞 ${escapeHTML(w.offerName||"কাজের নাম দেওয়া হয়নি")} · ${w.qty} ডজন</div>
+ <div class="work-date">${escapeHTML(w.date)} · ${escapeHTML(w.type||"")}</div>
  <div class="muted">মজুরি ${money(w.wage)} · খরচ ${money(w.cost)}</div></div>
  <div style="text-align:right"><div class="work-money">${money(w.wage-w.cost)}</div>
  <button onclick="deleteWork(${index})" style="color:#e05252;background:none;font-size:11px;margin-top:7px">মুছুন</button></div>
@@ -280,15 +321,14 @@ function itemHTML(w,index){
 }
 function deleteWork(index){
  if(!confirm("এই হিসাবটি মুছে ফেলবেন?"))return;
- works.splice(index,1);
- localStorage.setItem("juniedWorks",JSON.stringify(works));render();
+ works.splice(index,1);localStorage.setItem("juniedWorks",JSON.stringify(works));render();
 }
 function render(){
+ if(!profile)return;
  const wage=works.reduce((s,w)=>s+Number(w.wage),0);
  const cost=works.reduce((s,w)=>s+Number(w.cost),0);
  const qty=works.reduce((s,w)=>s+Number(w.qty),0);
- const month=currentMonth();
- const monthly=works.filter(w=>w.date&&w.date.startsWith(month));
+ const monthly=works.filter(w=>w.date&&w.date.startsWith(currentMonth()));
  const mq=monthly.reduce((s,w)=>s+Number(w.qty),0);
  $("balance").textContent=(wage-cost).toLocaleString("en-US");
  $("totalWage").textContent=money(wage);$("totalCost").textContent=money(cost);
@@ -299,12 +339,82 @@ function render(){
  const selected=$("reportMonth").value||currentMonth();
  const m=works.filter(w=>w.date&&w.date.startsWith(selected));
  const mw=m.reduce((s,w)=>s+Number(w.wage),0),mc=m.reduce((s,w)=>s+Number(w.cost),0),md=m.reduce((s,w)=>s+Number(w.qty),0);
+ $("rEntries").textContent=m.length+" টি";
  $("rDozen").textContent=md+" ডজন";$("rWage").textContent=money(mw);
  $("rCost").textContent=money(mc);$("rBalance").textContent=money(mw-mc);
+ $("monthlyWorkList").innerHTML=m.length?m.map(w=>`
+ <div class="work-item"><div><div class="work-name">${escapeHTML(w.offerName||"কাজের নাম দেওয়া হয়নি")}</div>
+ <div class="work-date">${escapeHTML(w.date)} · ${w.qty} ডজন</div></div>
+ <div class="work-money">${money(w.wage)}</div></div>`).join(""):'<div class="empty">এই মাসে কোনো কাজের হিসাব নেই</div>';
+}
+function updateProfileView(){
+ if(!profile)return;
+ $("profileName").textContent=profile.name||"";
+ $("profileEmail").textContent=profile.email||"";
+ $("profileRole").textContent="কাজ: "+(profile.role||"");
+ $("profileBlood").textContent="রক্তের গ্রুপ: "+(profile.blood||"দেওয়া হয়নি");
+ $("profileAvatar").innerHTML=profile.photo?`<img class="photo-preview" src="${profile.photo}">`:"👤";
+ $("headAvatar").innerHTML=profile.photo?`<img src="${profile.photo}">`:"👤";
+}
+function toggleEdit(){
+ const box=$("editProfile");
+ if(box.classList.contains("hidden")){
+  $("editName").value=profile.name||"";
+  $("editEmail").value=profile.email||"";
+  $("editRole").value=profile.role||"অফার ম্যান";
+  $("editBlood").value=profile.blood||"";
+  newPhoto=profile.photo||null;
+  $("editPhotoPreview").src=newPhoto||"";
+  box.classList.remove("hidden");
+ }else box.classList.add("hidden");
+}
+function previewPhoto(event){
+ const file=event.target.files[0];if(!file)return;
+ if(file.size>2*1024*1024)return alert("ছবিটি ২ MB-এর মধ্যে দিন");
+ const reader=new FileReader();
+ reader.onload=()=>{newPhoto=reader.result;$("editPhotoPreview").src=newPhoto};
+ reader.readAsDataURL(file);
+}
+function saveProfile(){
+ const name=$("editName").value.trim(),email=$("editEmail").value.trim().toLowerCase();
+ if(!name||!email)return alert("নাম ও Gmail লিখুন");
+ profile.name=name;profile.email=email;profile.role=$("editRole").value;
+ profile.blood=$("editBlood").value;profile.photo=newPhoto||"";
+ localStorage.setItem("juniedProfile",JSON.stringify(profile));
+ $("workQuestion").textContent=profile.role==="অফার ম্যান"?"আজকে আপনি কয় ডজন অফার তৈরি করেছেন?":profile.role==="সোল ম্যান"?"আজকে আপনি কয় ডজন মাল বসিয়েছেন?":"আজকে আপনি কয় ডজন মাল ফিটিং করেছেন?";
+ $("welcome").textContent="স্বাগতম, "+profile.name;
+ $("editProfile").classList.add("hidden");updateProfileView();alert("প্রোফাইল আপডেট হয়েছে ✓");
+}
+function downloadReport(){
+ const selected=$("reportMonth").value||currentMonth();
+ const m=works.filter(w=>w.date&&w.date.startsWith(selected));
+ const mw=m.reduce((s,w)=>s+Number(w.wage),0);
+ const mc=m.reduce((s,w)=>s+Number(w.cost),0);
+ const md=m.reduce((s,w)=>s+Number(w.qty),0);
+ const monthLabel=selected;
+ const rows=m.map((w,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(w.date)}</td><td>${escapeHTML(w.offerName||"নাম দেওয়া হয়নি")}</td><td>${escapeHTML(w.type||profile.role)}</td><td>${w.qty} ডজন</td><td>${money(w.wage)}</td><td>${money(w.cost)}</td><td>${money(w.wage-w.cost)}</td></tr>`).join("");
+ $("reportPrint").innerHTML=`
+ <div class="print-head">
+  <h1>Junied Note book</h1>
+  <p>মাসিক কাজ ও আয়ের বিস্তারিত প্রতিবেদন</p>
+  <p>প্রতিবেদনের মাস: ${monthLabel}</p>
+ </div>
+ <p><strong>নাম:</strong> ${escapeHTML(profile.name)} &nbsp;&nbsp; <strong>কাজের ধরন:</strong> ${escapeHTML(profile.role)} &nbsp;&nbsp; <strong>রক্তের গ্রুপ:</strong> ${escapeHTML(profile.blood||"উল্লেখ নেই")}</p>
+ <div class="print-summary">
+  <div class="print-box"><small>মোট কাজের এন্ট্রি</small><strong>${m.length} টি</strong></div>
+  <div class="print-box"><small>মোট কাজের পরিমাণ</small><strong>${md} ডজন</strong></div>
+  <div class="print-box"><small>মোট মজুরি</small><strong>${money(mw)}</strong></div>
+  <div class="print-box"><small>মোট খরচ</small><strong>${money(mc)}</strong></div>
+  <div class="print-box" style="grid-column:1/-1"><small>খরচ বাদে অবশিষ্ট টাকা</small><strong>${money(mw-mc)}</strong></div>
+ </div>
+ <h3>কাজ ও অফারের বিস্তারিত তালিকা</h3>
+ <table><thead><tr><th>নং</th><th>তারিখ</th><th>অফার / কাজের নাম</th><th>কাজের ধরন</th><th>পরিমাণ</th><th>মজুরি</th><th>খরচ</th><th>অবশিষ্ট</th></tr></thead>
+ <tbody>${rows||'<tr><td colspan="8" style="text-align:center">এই মাসে কোনো কাজের হিসাব নেই</td></tr>'}</tbody></table>
+ <div class="print-footer"><span>তৈরির তারিখ: ${today()}</span><span>Junied Note book</span></div>`;
+ window.print();
 }
 function logout(){
- profile=null;works=[];
- $("app").classList.add("hidden");$("auth").classList.remove("hidden");showLogin();
+ profile=null;works=[];$("app").classList.add("hidden");$("auth").classList.remove("hidden");showLogin();
 }
 window.addEventListener("load",()=>{
  const saved=JSON.parse(localStorage.getItem("juniedProfile")||"null");
