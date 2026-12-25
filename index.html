@@ -1,429 +1,62 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#2563eb">
-<title>Junied Note book</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#176b4d"><title>Worker Note</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#2563eb;--green:#16a36a;--bg:#f3f6fb;--dark:#172033;--muted:#778197;--line:#e7ecf3}
-body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--dark);padding-bottom:76px;font-size:14px}
-button,input,select{font:inherit}button{cursor:pointer;border:0}
-.hidden{display:none!important}
-header{background:linear-gradient(120deg,#155eef,#3478f6);color:white;padding:18px 20px 20px;border-radius:0 0 22px 22px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:18px;font-weight:800}.sub{font-size:12px;opacity:.88;margin-top:5px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;font-size:20px;overflow:hidden;flex:none}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.balance-label{font-size:12px;opacity:.9;margin-top:18px}
-.balance{font-size:30px;font-weight:800;margin-top:3px}
-main{padding:15px;max-width:1180px;margin:auto}
-#homePage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#homePage>.stats{grid-column:1/-1}
-#homePage>.card{margin:0}
-.card{background:white;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 3px 14px #17203308;border:1px solid #edf0f5}
-.section-title{font-size:14px;font-weight:800;margin-bottom:11px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.stat{padding:12px;border-radius:12px;background:#f7f9ff}
-.stat-icon{font-size:19px}.stat-label{font-size:11px;color:var(--muted);margin-top:7px}
-.stat-value{font-size:18px;font-weight:800;margin-top:4px}
-.green{color:var(--green)}.blue{color:var(--blue)}.red{color:#e05252}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.quick button{background:#f3f7ff;border-radius:12px;padding:12px 5px;color:var(--dark)}
-.quick span{font-size:21px;display:block;margin-bottom:5px}.quick small{font-size:11px;font-weight:700}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.muted{color:var(--muted);font-size:12px}
-.work-item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #edf0f5;gap:8px}
-.work-item:last-child{border:0}
-.work-name{font-weight:700;font-size:13px}.work-date{font-size:11px;color:var(--muted);margin-top:4px}
-.work-money{font-weight:800;color:var(--green);font-size:13px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;align-items:center;padding:7px 5px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #17203312;z-index:10}
-.nav-btn{background:none;color:#929bad;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;min-width:52px}
-.nav-btn .ico{font-size:19px}.nav-btn.active{color:var(--blue);font-weight:800}
-.add-nav{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#2563eb,#16a36a);color:white;font-size:28px;margin-top:-24px;box-shadow:0 5px 12px #2563eb44}
-.page-title{font-size:18px;font-weight:800;margin:7px 0 13px}
-.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
-.field select,.field input{width:100%;padding:11px;border:1px solid #e1e7f0;border-radius:10px;background:#fbfcff;color:var(--dark);outline:none;font-size:13px}
-.field select:focus,.field input:focus{border-color:var(--blue)}
-.primary{width:100%;padding:12px;border-radius:11px;background:linear-gradient(100deg,#2563eb,#16a36a);color:white;font-weight:800;font-size:14px}
-.secondary{padding:8px 12px;border-radius:9px;background:#edf3ff;color:var(--blue);font-weight:700;font-size:12px}
-.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.report-box{background:#f4f7fc;border-radius:11px;padding:12px}
-.report-box small{color:var(--muted);font-size:11px}.report-box h3{margin-top:6px;font-size:18px}
-.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:12px}
-.auth-wrap{max-width:440px;margin:28px auto;padding:15px}
-.auth-card{background:white;padding:20px;border-radius:18px;box-shadow:0 8px 30px #17203310}
-.auth-card h2{text-align:center;margin:10px 0 5px;font-size:20px}
-.role-grid{display:grid;grid-template-columns:1fr;gap:8px}
-.role-option{padding:11px;border:1px solid #e1e7f0;border-radius:10px;background:white;text-align:left;font-size:13px}
-.role-option.selected{border:2px solid var(--blue);background:#eff5ff}
-.notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}
-.photo-preview{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#edf3ff;border:2px solid #e7efff}
-.report-detail{width:100%;border-collapse:collapse;margin-top:12px;font-size:11px}
-.report-detail th,.report-detail td{border:1px solid #dce3ed;padding:7px;text-align:left}
-.report-detail th{background:#eef4ff}
-#reportPrint{display:none}
-.profile-head{display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:14px}
-.profile-head .photo-preview{width:74px;height:74px;flex:none}
-.profile-head h3{font-size:17px;margin-bottom:4px;overflow-wrap:anywhere}
-.profile-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;text-align:left}
-.detail-cell{background:#f6f8fc;border-radius:10px;padding:10px;min-width:0}
-.detail-cell small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
-.detail-cell strong{font-size:12px;overflow-wrap:anywhere}
-.profile-balance{background:#eef5ff;border:1px solid #dce9ff;border-radius:11px;padding:12px;margin-top:12px;text-align:left}
-.profile-balance small{color:#53647f;font-size:11px}.profile-balance strong{display:block;font-size:22px;color:var(--blue);margin-top:4px}
-.credit{text-align:center;color:#8993a5;font-size:10px;padding:12px 5px 4px}
-#profilePage{max-width:800px}
-.auth-status{font-size:11px;color:#64748b;text-align:center;margin-top:10px;min-height:16px}
-@page{size:A4;margin:14mm}
-@media(max-width:700px){
- #homePage{display:block}
- #homePage>.stats{margin-bottom:12px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- main{padding:12px}
-}
-@media(min-width:701px){
- body{padding-bottom:20px}
- header{border-radius:0 0 20px 20px;padding-left:max(24px,calc((100% - 1140px)/2));padding-right:max(24px,calc((100% - 1140px)/2))}
- .bottom-nav{position:static;max-width:1180px;margin:0 auto 12px;border-radius:14px;box-shadow:0 3px 14px #1720330b}
- .add-nav{margin-top:0}
- #profilePage{margin-left:auto;margin-right:auto}
-}
-@media print{
- body{background:white!important;padding:0!important}
- body *{visibility:hidden!important}
- #reportPrint,#reportPrint *{visibility:visible!important}
- #reportPrint{display:block!important;position:absolute;left:0;top:0;width:100%;color:#172033;font-family:Arial,"Noto Sans Bengali",sans-serif}
- .print-head{text-align:center;border-bottom:2px solid #2563eb;padding-bottom:12px;margin-bottom:16px}
- .print-head h1{font-size:22px;color:#155eef;margin-bottom:5px}
- .print-head p{font-size:11px;color:#555;margin-top:3px}
- .print-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
- .print-box{border:1px solid #dce3ed;padding:10px;border-radius:6px}
- .print-box small{font-size:10px;color:#555}
- .print-box strong{display:block;font-size:16px;margin-top:5px}
- #reportPrint h3{font-size:13px;margin:18px 0 7px}
- #reportPrint table{width:100%;border-collapse:collapse;font-size:9px}
- #reportPrint th,#reportPrint td{border:1px solid #cbd5e1;padding:6px;text-align:left}
- #reportPrint th{background:#edf3ff!important}
- .print-footer{margin-top:28px;display:flex;justify-content:space-between;font-size:10px;border-top:1px solid #ddd;padding-top:8px}
-}
-</style>
-</head>
-<body>
-<section id="auth" class="auth-wrap">
- <div class="auth-card">
-  <div style="text-align:center;font-size:38px">📒</div>
-  <h2>Junied Note book</h2>
-  <p class="muted" style="text-align:center;margin-bottom:18px">আপনার কাজ ও আয়ের হিসাব রাখুন</p>
-  <div id="signupFields">
-   <div class="field"><label>আপনার নাম</label><input id="regName" placeholder="নাম লিখুন"></div>
-   <div class="field"><label>Gmail</label><input id="regEmail" type="email" placeholder="আপনার Gmail"></div>
-   <div class="field"><label>পাসওয়ার্ড</label><input id="regPass" type="password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর"></div>
-   <div class="field"><label>আপনার কাজ নির্বাচন করুন</label><div class="role-grid">
-    <button class="role-option selected" data-role="অফার ম্যান" onclick="chooseRole(this)">👞 অফার ম্যান</button>
-    <button class="role-option" data-role="সোল ম্যান" onclick="chooseRole(this)">🧵 সোল ম্যান</button>
-    <button class="role-option" data-role="ফিটিং ম্যান" onclick="chooseRole(this)">🪡 ফিটিং ম্যান</button>
-   </div></div>
-   <button class="primary" onclick="register()">অ্যাকাউন্ট তৈরি করুন</button>
-   <p class="notice" style="text-align:center">আগে অ্যাকাউন্ট থাকলে <a href="#" onclick="showLogin();return false">লগইন করুন</a></p>
-  </div>
-  <div id="loginFields" class="hidden">
-   <div class="field"><label>Gmail</label><input id="loginEmail" type="email" placeholder="আপনার Gmail"></div>
-   <div class="field"><label>পাসওয়ার্ড</label><input id="loginPass" type="password" placeholder="পাসওয়ার্ড"></div>
-   <button class="primary" onclick="login()">লগইন করুন</button>
-   <p class="notice" style="text-align:center"><a href="#" onclick="showSignup();return false">নতুন অ্যাকাউন্ট তৈরি করুন</a></p>
-  </div>
-  <div class="auth-status" id="authStatus"></div>
- </div>
-</section>
-
-<div id="app" class="hidden">
- <header><div class="top">
-  <div><div class="brand">📒 Junied Note book</div><div class="sub" id="welcome">আপনার দৈনিক হিসাব</div></div>
-  <div class="avatar" id="headAvatar">👤</div>
- </div>
- <div class="balance-label">বর্তমান মোট আয় (খরচ বাদে)</div><div class="balance">৳ <span id="balance">0</span></div>
- </header>
- <main>
-  <section id="homePage">
-   <div class="stats">
-    <div class="card"><div class="stat-icon">💰</div><div class="stat-label">মোট মজুরি</div><div class="stat-value green" id="totalWage">৳০</div></div>
-    <div class="card"><div class="stat-icon">💸</div><div class="stat-label">মোট খরচ</div><div class="stat-value red" id="totalCost">৳০</div></div>
-    <div class="card"><div class="stat-icon">👞</div><div class="stat-label">মোট কাজ</div><div class="stat-value blue" id="totalDozen">০ ডজন</div></div>
-    <div class="card"><div class="stat-icon">📅</div><div class="stat-label">এই মাসে কাজ</div><div class="stat-value" id="monthDozen">০ ডজন</div></div>
-   </div>
-   <div class="card"><div class="section-title">⚡ দ্রুত কাজ</div><div class="quick">
-    <button onclick="showPage('addPage')"><span>➕</span><small>কাজ যোগ</small></button>
-    <button onclick="showPage('reportPage')"><span>📅</span><small>মাসিক হিসাব</small></button>
-    <button onclick="showPage('historyPage')"><span>📋</span><small>কাজের তালিকা</small></button>
-   </div></div>
-   <div class="card"><div class="row"><div class="section-title">সাম্প্রতিক কাজ</div><button class="secondary" onclick="showPage('historyPage')">সব দেখুন</button></div><div id="recentList"></div></div>
-  </section>
-  <section id="addPage" class="hidden">
-   <div class="page-title">➕ নতুন কাজ যোগ করুন</div><div class="card">
-    <div class="field"><label id="workQuestion">আজকে আপনি কয় ডজন কাজ করেছেন?</label><select id="qty"></select></div>
-    <div class="field"><label>অফার / কাজের নাম</label><input id="offerName" placeholder="যেমন: কালো অফার, সাদা অফার"></div>
-    <div class="field"><label>আজকের মজুরি (টাকা)</label><select id="wage"></select></div>
-    <div class="field"><label>আজকের খরচ (টাকা)</label><select id="cost"></select></div>
-    <div class="field"><label>কাজের তারিখ</label><input type="date" id="workDate"></div>
-    <div class="field"><label>অতিরিক্ত নোট (ঐচ্ছিক)</label><input id="note" placeholder="কোনো কথা লিখতে চাইলে"></div>
-    <button class="primary" onclick="saveWork()">✓ হিসাব সেভ করুন</button>
-   </div>
-  </section>
-  <section id="historyPage" class="hidden"><div class="page-title">📋 কাজের তালিকা</div><div class="card"><div id="allList"></div></div></section>
-  <section id="reportPage" class="hidden">
-   <div class="page-title">📅 মাসিক হিসাব</div><div class="card">
-    <div class="field"><label>মাস নির্বাচন করুন</label><input type="month" id="reportMonth" onchange="render()"></div>
-    <div class="report-grid">
-     <div class="report-box"><small>মোট কাজের এন্ট্রি</small><h3 id="rEntries">০</h3></div>
-     <div class="report-box"><small>মোট কাজ</small><h3 id="rDozen">০ ডজন</h3></div>
-     <div class="report-box"><small>মোট মজুরি</small><h3 class="green" id="rWage">৳০</h3></div>
-     <div class="report-box"><small>মোট খরচ</small><h3 class="red" id="rCost">৳০</h3></div>
-     <div class="report-box" style="grid-column:1/-1"><small>অবশিষ্ট টাকা</small><h3 class="blue" id="rBalance">৳০</h3></div>
-    </div>
-    <button class="primary" style="margin-top:14px" onclick="downloadReport()">📄 PDF ডাউনলোড / প্রিন্ট</button>
-    <p class="notice">প্রিন্ট অপশনে “Save as PDF” নির্বাচন করে ফোনে PDF হিসেবে রাখতে পারবে।</p>
-   </div>
-   <div class="card"><div class="section-title">এই মাসে কী কী কাজ করেছ</div><div id="monthlyWorkList"></div></div>
-  </section>
-  <section id="profilePage" class="hidden">
-   <div class="page-title">👤 আমার প্রোফাইল</div>
-   <div class="card">
-    <div class="profile-head"><img id="profilePhoto" class="photo-preview" alt="Profile photo" src=""><div><h3 id="profileName"></h3><p class="muted" id="profileEmail"></p><p class="muted" id="profileRoleShort" style="margin-top:5px"></p></div></div>
-    <div class="profile-balance"><small>বর্তমান ব্যালেন্স (সব খরচ বাদে)</small><strong id="profileBalance">৳০</strong></div>
-    <div class="profile-details">
-     <div class="detail-cell"><small>ফোন নম্বর</small><strong id="profilePhone">দেওয়া হয়নি</strong></div>
-     <div class="detail-cell"><small>বয়স</small><strong id="profileAge">দেওয়া হয়নি</strong></div>
-     <div class="detail-cell"><small>কাজের ধরন</small><strong id="profileRole">—</strong></div>
-     <div class="detail-cell"><small>রক্তের গ্রুপ</small><strong id="profileBlood">দেওয়া হয়নি</strong></div>
-    </div>
-    <button class="primary" style="margin-top:14px" onclick="toggleEdit()">✏️ প্রোফাইল এডিট করুন</button>
-    <button class="secondary" style="margin-top:9px;width:100%" onclick="logout()">লগআউট</button>
-    <div class="credit">Developed by Junied Hossain</div>
-   </div>
-   <div id="editProfile" class="card hidden">
-    <div class="section-title">✏️ প্রোফাইল পরিবর্তন</div>
-    <div style="text-align:center;margin-bottom:14px">
-     <img id="editPhotoPreview" class="photo-preview" src="" alt="ছবির প্রিভিউ">
-     <div class="field" style="margin-top:10px;text-align:left"><label>প্রোফাইল ছবি যোগ / পরিবর্তন করুন</label><input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)"></div>
-    </div>
-    <div class="field"><label>আপনার নাম</label><input id="editName" placeholder="নাম"></div>
-    <div class="field"><label>Gmail (লগইন ইমেইল)</label><input id="editEmail" type="email" disabled></div>
-    <div class="field"><label>ফোন নম্বর</label><input id="editPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div>
-    <div class="field"><label>বয়স</label><input id="editAge" type="number" min="1" max="120" placeholder="বয়স"></div>
-    <div class="field"><label>আপনার কাজের ধরন</label><select id="editRole"><option>অফার ম্যান</option><option>সোল ম্যান</option><option>ফিটিং ম্যান</option></select></div>
-    <div class="field"><label>রক্তের গ্রুপ</label><select id="editBlood">
-     <option value="">রক্তের গ্রুপ নির্বাচন করুন</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
-    </select></div>
-    <button class="primary" onclick="saveProfile()">✓ পরিবর্তন সেভ করুন</button>
-    <button class="secondary" style="width:100%;margin-top:9px" onclick="toggleEdit()">বাতিল</button>
-   </div>
-  </section>
-  <div class="credit">Developed by Junied Hossain</div>
- </main>
- <nav class="bottom-nav">
-  <button class="nav-btn active" onclick="showPage('homePage',this)"><span class="ico">🏠</span>হোম</button>
-  <button class="nav-btn" onclick="showPage('historyPage',this)"><span class="ico">📋</span>তালিকা</button>
-  <button class="add-nav" onclick="showPage('addPage',this)">+</button>
-  <button class="nav-btn" onclick="showPage('reportPage',this)"><span class="ico">📅</span>মাসিক</button>
-  <button class="nav-btn" onclick="showPage('profilePage',this)"><span class="ico">👤</span>প্রোফাইল</button>
- </nav>
-</div>
-<div id="reportPrint"></div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+:root{--g:#168653;--gd:#0c6540;--r:#d94343;--bg:#f3f7f5;--ink:#17251f;--muted:#718078;--line:#e3ebe6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,'Noto Sans Bengali',sans-serif;padding-bottom:78px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}header{background:linear-gradient(120deg,#0c6540,#1a9b63);color:#fff;padding:17px 16px 19px;border-radius:0 0 22px 22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;font-size:20px}.sub{font-size:12px;opacity:.9;margin-top:4px}.avatar{width:44px;height:44px;border-radius:50%;background:#ffffff35;display:grid;place-items:center;overflow:hidden;font-size:22px;flex:none}.avatar img{width:100%;height:100%;object-fit:cover}.balance-label{font-size:12px;margin-top:16px;opacity:.9}.balance{font-size:29px;font-weight:800;margin-top:3px}main{max-width:1180px;margin:auto;padding:13px}.auth-wrap{max-width:480px;margin:24px auto;padding:14px}.auth-card,.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 3px 14px #12251b08}.auth-card{padding:20px}.auth-card h1{text-align:center;font-size:23px;margin:8px 0}.muted,.notice{color:var(--muted);font-size:12px;line-height:1.55}.field{margin:0 0 12px}.field label{display:block;font-weight:700;font-size:12px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #dce6df;border-radius:10px;background:#fbfdfb;color:var(--ink);outline:none}.field textarea{min-height:70px;resize:vertical}.field input:focus,.field select:focus{border-color:var(--g)}.primary,.green-btn{background:var(--g);color:white;padding:11px 14px;border-radius:10px;font-weight:800}.primary{width:100%}.danger{background:var(--r);color:white;padding:9px 12px;border-radius:9px;font-weight:700}.soft{background:#eaf5ee;color:var(--gd);padding:9px 12px;border-radius:9px;font-weight:700}.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.role-option{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left}.role-option.selected{border:2px solid var(--g);background:#effaf3}.section-title{font-weight:800;margin:4px 0 12px}.page-title{font-size:18px;font-weight:800;margin:7px 0 13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:17px;margin-top:6px}.green{color:var(--g)}.red{color:var(--r)}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.quick button{padding:12px 5px;background:#eef7f1;border-radius:11px;color:var(--gd);font-weight:700}.quick span{display:block;font-size:20px;margin-bottom:4px}.item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}.item:last-child{border-bottom:0}.item strong{font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.money{font-weight:800;color:var(--g);white-space:nowrap}.empty{text-align:center;padding:22px;color:var(--muted);font-size:12px}.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;box-shadow:0 -3px 15px #13251b14;display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav-btn{background:none;color:#87948d;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px}.nav-btn b{font-size:19px}.nav-btn.active{color:var(--g);font-weight:800}.add-nav{width:46px;height:46px;border-radius:14px;background:var(--g);color:white;font-size:26px;margin-top:-20px}.profile-head{display:flex;align-items:center;gap:12px}.photo{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#edf5ef;border:2px solid #e1eee5}.details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.detail{background:#f4f8f5;padding:10px;border-radius:10px;min-width:0}.detail small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.detail b{font-size:12px;overflow-wrap:anywhere}.status{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800}.pending{background:#fff5dc;color:#9a6900}.accepted{background:#e5f7ec;color:#08723d}.rejected{background:#ffe9e9;color:#b32d2d}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.report-box{padding:12px;border-radius:10px;background:#f3f8f4}.report-box small{color:var(--muted)}.report-box b{display:block;font-size:17px;margin-top:5px}.credit{text-align:center;color:#89958e;font-size:10px;padding:12px}.auth-status{text-align:center;color:var(--muted);font-size:12px;min-height:18px;margin-top:9px}.search-result{padding:12px;border:1px solid var(--line);border-radius:11px;margin-top:9px}.photo-label{display:flex;align-items:center;gap:10px}.photo-label input{max-width:100%}#printArea{display:none}@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}main{padding:11px}}@media(min-width:701px){body{padding-bottom:15px}.bottom-nav{position:static;max-width:1180px;margin:0 auto 12px;border-radius:13px}.add-nav{margin-top:0}#homePage{display:grid;grid-template-columns:1fr 1fr;gap:12px}#homePage .stats{grid-column:1/-1}#homePage .card{margin:0}.stats{grid-template-columns:repeat(4,1fr)}}@media print{body *{visibility:hidden!important}#printArea,#printArea *{visibility:visible!important}#printArea{display:block!important;position:absolute;top:0;left:0;width:100%;padding:15px;font-family:Arial,sans-serif}#printArea table{width:100%;border-collapse:collapse;font-size:10px}#printArea th,#printArea td{border:1px solid #bbb;padding:6px;text-align:left}.print-foot{margin-top:25px;border-top:1px solid #bbb;padding-top:8px;font-size:10px}}
+</style></head><body>
+<section id="auth" class="auth-wrap"><div class="auth-card"><div style="text-align:center;font-size:38px">📒</div><h1>Worker Note</h1><p class="muted" style="text-align:center;margin-bottom:18px">কাজ, মজুরি ও কর্মীর হিসাব রাখুন</p>
+<div id="signup"><div class="field"><label>অ্যাকাউন্টের ধরন</label><div class="role-grid"><button class="role-option selected" id="workerRole" onclick="pickAccount('worker')">👷 কারিগর</button><button class="role-option" id="ownerRole" onclick="pickAccount('owner')">🏭 মহাজন</button></div></div>
+<div class="field"><label id="nameLabel">আপনার নাম</label><input id="regName" placeholder="আপনার নাম"></div><div class="field hidden" id="factoryField"><label>কারখানার নাম</label><input id="regFactory" placeholder="কারখানার নাম"></div>
+<div class="field"><label>Gmail</label><input id="regEmail" type="email" autocomplete="email" placeholder="name@gmail.com"></div><div class="field"><label>ফোন নম্বর</label><input id="regPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div><div class="field"><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="regPass" type="password" autocomplete="new-password"></div>
+<div class="field" id="workerTypeField"><label>কাজের ধরন</label><select id="regType"><option>অফার ম্যান</option><option>সোল ম্যান</option><option>ফিটিং ম্যান</option></select></div><button class="primary" onclick="register()">অ্যাকাউন্ট তৈরি করুন</button><p class="notice" style="text-align:center">আগে অ্যাকাউন্ট থাকলে <a href="#" onclick="showLogin();return false">লগইন করুন</a></p></div>
+<div id="login" class="hidden"><div class="field"><label>Gmail</label><input id="loginEmail" type="email" autocomplete="username"></div><div class="field"><label>পাসওয়ার্ড</label><input id="loginPass" type="password" autocomplete="current-password"></div><button class="primary" onclick="loginUser()">লগইন করুন</button><p class="notice" style="text-align:center"><a href="#" onclick="showSignup();return false">নতুন অ্যাকাউন্ট তৈরি করুন</a></p></div><div id="authStatus" class="auth-status"></div></div></section>
+<div id="app" class="hidden"><header><div class="top"><div><div class="brand">📒 Worker Note</div><div class="sub" id="welcome">আপনার হিসাব</div></div><div class="avatar" id="headPhoto">👤</div></div><div class="balance-label" id="balanceLabel">বর্তমান ব্যালেন্স</div><div class="balance" id="balance">৳০</div></header>
+<main>
+<section id="homePage"><div class="stats"><div class="stat"><small>মোট মজুরি</small><strong class="green" id="totalWage">৳০</strong></div><div class="stat"><small>মোট খরচ</small><strong class="red" id="totalCost">৳০</strong></div><div class="stat"><small>মোট কাজ</small><strong id="totalQty">০ ডজন</strong></div><div class="stat"><small>এই মাসে কাজ</small><strong id="monthQty">০ ডজন</strong></div></div><div class="card"><div class="section-title">⚡ দ্রুত কাজ</div><div class="quick"><button onclick="showPage('addPage')"><span>➕</span>কাজ যোগ</button><button onclick="showPage('reportPage')"><span>📅</span>মাসিক হিসাব</button><button onclick="showPage('historyPage')"><span>📋</span>কাজের তালিকা</button></div></div><div class="card"><div class="row"><b>সাম্প্রতিক কাজ</b><button class="soft" onclick="showPage('historyPage')">সব দেখুন</button></div><div id="recent"></div></div></section>
+<section id="addPage" class="hidden"><div class="page-title">➕ নতুন কাজ যোগ করুন</div><div class="card"><div class="field"><label>কাজের পরিমাণ (ডজন)</label><input id="qty" type="number" min="0.1" step="0.1" placeholder="যেমন ১২"></div><div class="field"><label>অফার / কাজের নাম</label><input id="offer" placeholder="কাজের নাম"></div><div class="field"><label>মজুরি (টাকা)</label><input id="wage" type="number" min="0" placeholder="মজুরি"></div><div class="field"><label>খরচ (টাকা)</label><input id="cost" type="number" min="0" value="0"></div><div class="field"><label>তারিখ</label><input id="workDate" type="date"></div><div class="field"><label>নোট (ঐচ্ছিক)</label><textarea id="note" placeholder="অতিরিক্ত তথ্য"></textarea></div><button class="primary" onclick="saveWork()">✓ হিসাব সেভ করুন</button></div></section>
+<section id="historyPage" class="hidden"><div class="page-title">📋 কাজের তালিকা</div><div class="card"><div id="history"></div></div></section>
+<section id="reportPage" class="hidden"><div class="page-title">📅 মাসিক হিসাব</div><div class="card"><div class="field"><label>মাস নির্বাচন করুন</label><input id="month" type="month" onchange="render()"></div><div class="report-grid"><div class="report-box"><small>এন্ট্রি</small><b id="mEntries">০</b></div><div class="report-box"><small>মোট কাজ</small><b id="mQty">০ ডজন</b></div><div class="report-box"><small>মজুরি</small><b class="green" id="mWage">৳০</b></div><div class="report-box"><small>খরচ</small><b class="red" id="mCost">৳০</b></div><div class="report-box" style="grid-column:1/-1"><small>অবশিষ্ট</small><b id="mBalance">৳০</b></div></div><button class="primary" style="margin-top:13px" onclick="printReport()">📄 PDF / প্রিন্ট</button></div><div class="card"><b>এই মাসের কাজ</b><div id="monthList"></div></div></section>
+<section id="profilePage" class="hidden"><div class="page-title">👤 আমার প্রোফাইল</div><div class="card"><div class="profile-head"><img id="profilePhoto" class="photo" alt="প্রোফাইল"><div><b id="profileName"></b><p class="muted" id="profileEmail"></p><p class="muted" id="profileRole"></p></div></div><div class="details"><div class="detail"><small>ফোন</small><b id="profilePhone"></b></div><div class="detail"><small>বয়স</small><b id="profileAge">দেওয়া হয়নি</b></div><div class="detail"><small>রক্তের গ্রুপ</small><b id="profileBlood">দেওয়া হয়নি</b></div><div class="detail"><small>অ্যাকাউন্ট</small><b id="profileKind"></b></div></div><button class="soft" style="width:100%;margin-top:13px" onclick="toggleEdit()">✏️ প্রোফাইল এডিট</button><button class="danger" style="width:100%;margin-top:8px" onclick="logout()">লগআউট</button></div><div id="editBox" class="card hidden"><b>প্রোফাইল পরিবর্তন</b><div class="field" style="margin-top:12px"><label>প্রোফাইল ছবি</label><input id="photoFile" type="file" accept="image/*" onchange="previewPhoto(event)"><img id="photoPreview" class="photo" alt="ছবির প্রিভিউ" style="display:block;margin-top:8px"></div><div class="field"><label>নাম</label><input id="editName"></div><div class="field"><label>ফোন</label><input id="editPhone" type="tel"></div><div class="field"><label>বয়স</label><input id="editAge" type="number" min="1" max="120"></div><div class="field"><label>রক্তের গ্রুপ</label><select id="editBlood"><option value="">নির্বাচন করুন</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><div class="field" id="editFactoryField"><label>কারখানার নাম</label><input id="editFactory"></div><button class="primary" onclick="saveProfile()">সেভ করুন</button><button class="soft" style="width:100%;margin-top:8px" onclick="toggleEdit()">বাতিল</button></div></section>
+<!-- Owner tools -->
+<section id="staffPage" class="hidden"><div class="page-title">👷 আমার কর্মী</div><div class="card"><b>নতুন কর্মীর প্রোফাইল</b><div class="field" style="margin-top:10px"><label>নাম</label><input id="staffName" placeholder="কর্মীর নাম"></div><div class="field"><label>ফোন নম্বর</label><input id="staffPhone" type="tel" placeholder="01XXXXXXXXX"></div><div class="field"><label>বয়স</label><input id="staffAge" type="number" min="1" max="120"></div><div class="field"><label>কাজের ধরন</label><select id="staffType"><option>অফার ম্যান</option><option>সোল ম্যান</option><option>ফিটিং ম্যান</option></select></div><div class="field"><label>প্রোফাইল ছবি</label><input id="staffPhoto" type="file" accept="image/*"></div><button class="primary" onclick="addStaff()">+ কর্মী যোগ করুন</button></div><div class="card"><b>কর্মীদের তালিকা</b><div id="staffList"></div></div></section>
+<section id="requestsPage" class="hidden"><div class="page-title">📨 যোগদানের অনুরোধ</div><div class="card"><div id="requestList"></div></div></section>
+<section id="findPage" class="hidden"><div class="page-title">🔎 মহাজন / কারখানা খুঁজুন</div><div class="card"><div class="field"><label>মহাজনের ফোন নম্বর</label><input id="findPhone" type="tel" placeholder="01XXXXXXXXX"></div><button class="primary" onclick="findFactory()">খুঁজুন</button><div id="findResult"></div></div><div class="card"><b>আমার যোগদান</b><div id="myJoins"></div></div></section>
+<section id="ownerLedgerPage" class="hidden"><div class="page-title">📊 কর্মীর হিসাব</div><div class="card"><div id="ownerLedger"></div></div></section>
+</main><nav class="bottom-nav" id="nav"></nav><div class="credit">Developed by Junied Hossain</div></div><div id="printArea"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig={
- apiKey:"AIzaSyDQeexRI_5fhafOZPAE3er4IKlUITJHuhY",
- authDomain:"junied-note-book.firebaseapp.com",
- databaseURL:"https://junied-note-book-default-rtdb.firebaseio.com",
- projectId:"junied-note-book",
- storageBucket:"junied-note-book.firebasestorage.app",
- messagingSenderId:"66604842839",
- appId:"1:66604842839:web:4cc1b2d3f0e9b24b96c812",
- measurementId:"G-0Y3MBDQJLN"
-};
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
-let selectedRole="অফার ম্যান",profile=null,works=[],newPhoto=null,currentUser=null;
-
-function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function currentMonth(){return today().slice(0,7)}
-function money(n){return "৳"+Number(n||0).toLocaleString("en-US")}
-function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function setStatus(msg){$("authStatus").textContent=msg||""}
-function chooseRole(btn){selectedRole=btn.dataset.role;document.querySelectorAll(".role-option").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected")}
-function showLogin(){$("signupFields").classList.add("hidden");$("loginFields").classList.remove("hidden");setStatus("")}
-function showSignup(){$("loginFields").classList.add("hidden");$("signupFields").classList.remove("hidden");setStatus("")}
-function friendlyError(e){
- const code=e&&e.code||"";
- if(code.includes("email-already-in-use"))return "এই Gmail দিয়ে আগে অ্যাকাউন্ট খোলা হয়েছে। লগইন করুন।";
- if(code.includes("weak-password"))return "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
- if(code.includes("invalid-email"))return "সঠিক Gmail লিখুন।";
- if(code.includes("invalid-credential")||code.includes("wrong-password")||code.includes("user-not-found"))return "Gmail অথবা পাসওয়ার্ড সঠিক নয়।";
- if(code.includes("network-request-failed"))return "ইন্টারনেট সংযোগ পরীক্ষা করুন।";
- if(code.includes("permission-denied"))return "Firebase Firestore Rules পরীক্ষা করতে হবে।";
- return (e&&e.message)||"কাজটি সম্পন্ন হয়নি। আবার চেষ্টা করুন।";
-}
-async function register(){
- const name=$("regName").value.trim(),email=$("regEmail").value.trim().toLowerCase(),pass=$("regPass").value;
- if(!name||!email||!pass)return alert("সব তথ্য পূরণ করুন");
- if(pass.length<6)return alert("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে");
- setStatus("অ্যাকাউন্ট তৈরি হচ্ছে...");
- try{
-  const cred=await auth.createUserWithEmailAndPassword(email,pass);
-  const p={name,email,role:selectedRole,blood:"",phone:"",age:"",photo:"",createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-  await db.collection("users").doc(cred.user.uid).set(p);
-  profile=p;currentUser=cred.user;works=[];await loadUserData();
- }catch(e){setStatus("");alert(friendlyError(e))}
-}
-async function login(){
- const email=$("loginEmail").value.trim().toLowerCase(),pass=$("loginPass").value;
- if(!email||!pass)return alert("Gmail ও পাসওয়ার্ড লিখুন");
- setStatus("লগইন হচ্ছে...");
- try{await auth.signInWithEmailAndPassword(email,pass)}
- catch(e){setStatus("");alert(friendlyError(e))}
-}
-async function loadUserData(){
- if(!currentUser)return;
- setStatus("আপনার হিসাব লোড হচ্ছে...");
- try{
-  const userRef=db.collection("users").doc(currentUser.uid);
-  const snap=await userRef.get();
-  if(snap.exists){profile=snap.data()||{}}
-  else{
-   const old=JSON.parse(localStorage.getItem("juniedProfile")||"null");
-   const oldWorks=JSON.parse(localStorage.getItem("juniedWorks")||"[]");
-   profile=(old&&old.email&&old.email.toLowerCase()===currentUser.email.toLowerCase())
-    ?{name:old.name||"",email:currentUser.email,role:old.role||"অফার ম্যান",blood:old.blood||"",phone:"",age:"",photo:""}
-    :{name:currentUser.displayName||currentUser.email.split("@")[0],email:currentUser.email,role:"অফার ম্যান",blood:"",phone:"",age:"",photo:""};
-   await userRef.set(profile);
-   if(old&&old.email&&old.email.toLowerCase()===currentUser.email.toLowerCase()&&oldWorks.length){
-    const batch=db.batch();
-    oldWorks.forEach(w=>{const ref=userRef.collection("works").doc();batch.set(ref,{...w,createdAt:firebase.firestore.FieldValue.serverTimestamp()})});
-    await batch.commit();
-   }
-  }
-  profile.email=currentUser.email;
-  const ws=await userRef.collection("works").orderBy("date","desc").get();
-  works=ws.docs.map(d=>({id:d.id,...d.data()}));
-  $("auth").classList.add("hidden");$("app").classList.remove("hidden");setStatus("");
-  $("welcome").textContent="স্বাগতম, "+(profile.name||"");
-  $("workDate").value=today();$("reportMonth").value=currentMonth();
-  fillOptions();updateProfileView();render();
- }catch(e){setStatus("");alert("ডেটা লোড হয়নি: "+friendlyError(e))}
-}
-function fillOptions(){
- $("qty").innerHTML="";for(let i=5;i<=30;i++)$("qty").add(new Option(i+" ডজন",i));
- $("wage").innerHTML='<option value="">মজুরি নির্বাচন করুন</option>';for(let i=100;i<=3000;i+=100)$("wage").add(new Option(money(i),i));
- $("cost").innerHTML='<option value="0">০ টাকা (কোনো খরচ নেই)</option>';for(let i=100;i<=3000;i+=100)$("cost").add(new Option(money(i),i));
-}
-async function saveWork(){
- if(!currentUser)return;
- const qty=Number($("qty").value),wage=Number($("wage").value),cost=Number($("cost").value),date=$("workDate").value,offerName=$("offerName").value.trim();
- if(!qty||!wage||!date)return alert("ডজন, মজুরি ও তারিখ নির্বাচন করুন");
- const work={qty,wage,cost,date,note:$("note").value.trim(),offerName,type:profile.role,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
- try{
-  const ref=await db.collection("users").doc(currentUser.uid).collection("works").add(work);
-  works.unshift({id:ref.id,qty,wage,cost,date,note:work.note,offerName,type:work.type});
-  $("note").value="";$("offerName").value="";$("workDate").value=today();render();showPage("homePage");alert("আপনার কাজের হিসাব সেভ হয়েছে ✓");
- }catch(e){alert("হিসাব সেভ হয়নি: "+friendlyError(e))}
-}
-function showPage(page,btn){
- ["homePage","addPage","historyPage","reportPage","profilePage"].forEach(p=>$(p).classList.add("hidden"));$(page).classList.remove("hidden");
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
- if(btn&&btn.classList.contains("nav-btn"))btn.classList.add("active");
- else{const map={homePage:0,historyPage:1,reportPage:3,profilePage:4};if(map[page]!==undefined)document.querySelectorAll(".nav-btn")[map[page]].classList.add("active")}
- if(page==="addPage")$("workDate").value=today();if(page==="profilePage")updateProfileView();render();window.scrollTo(0,0);
-}
-function itemHTML(w){
- return `<div class="work-item"><div><div class="work-name">👞 ${escapeHTML(w.offerName||"কাজের নাম দেওয়া হয়নি")} · ${Number(w.qty)||0} ডজন</div><div class="work-date">${escapeHTML(w.date)} · ${escapeHTML(w.type||"")}</div><div class="muted">মজুরি ${money(w.wage)} · খরচ ${money(w.cost)}</div></div><div style="text-align:right;flex:none"><div class="work-money">${money(Number(w.wage)-Number(w.cost))}</div><button onclick="deleteWork('${w.id}')" style="color:#e05252;background:none;font-size:11px;margin-top:6px">মুছুন</button></div></div>`;
-}
-async function deleteWork(id){
- if(!confirm("এই হিসাবটি মুছে ফেলবেন?"))return;
- try{await db.collection("users").doc(currentUser.uid).collection("works").doc(id).delete();works=works.filter(w=>w.id!==id);render()}
- catch(e){alert("মুছতে সমস্যা হয়েছে: "+friendlyError(e))}
-}
-function render(){
- if(!profile)return;
- const wage=works.reduce((s,w)=>s+Number(w.wage||0),0),cost=works.reduce((s,w)=>s+Number(w.cost||0),0),qty=works.reduce((s,w)=>s+Number(w.qty||0),0);
- const monthly=works.filter(w=>w.date&&w.date.startsWith(currentMonth())),mq=monthly.reduce((s,w)=>s+Number(w.qty||0),0);
- $("balance").textContent=(wage-cost).toLocaleString("en-US");$("totalWage").textContent=money(wage);$("totalCost").textContent=money(cost);$("totalDozen").textContent=qty+" ডজন";$("monthDozen").textContent=mq+" ডজন";
- const sorted=[...works].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
- $("recentList").innerHTML=sorted.slice(0,4).map(itemHTML).join("")||'<div class="empty">এখনো কোনো কাজ যোগ করা হয়নি</div>';
- $("allList").innerHTML=sorted.map(itemHTML).join("")||'<div class="empty">কোনো কাজের হিসাব নেই</div>';
- const selected=$("reportMonth").value||currentMonth(),m=works.filter(w=>w.date&&w.date.startsWith(selected));
- const mw=m.reduce((s,w)=>s+Number(w.wage||0),0),mc=m.reduce((s,w)=>s+Number(w.cost||0),0),md=m.reduce((s,w)=>s+Number(w.qty||0),0);
- $("rEntries").textContent=m.length+" টি";$("rDozen").textContent=md+" ডজন";$("rWage").textContent=money(mw);$("rCost").textContent=money(mc);$("rBalance").textContent=money(mw-mc);
- $("monthlyWorkList").innerHTML=m.length?m.map(w=>`<div class="work-item"><div><div class="work-name">${escapeHTML(w.offerName||"কাজের নাম দেওয়া হয়নি")}</div><div class="work-date">${escapeHTML(w.date)} · ${Number(w.qty)||0} ডজন</div></div><div class="work-money">${money(w.wage)}</div></div>`).join(""):'<div class="empty">এই মাসে কোনো কাজের হিসাব নেই</div>';
- if($("profileBalance"))$("profileBalance").textContent=money(wage-cost);
-}
-function updateProfileView(){
- if(!profile)return;
- $("profileName").textContent=profile.name||"";$("profileEmail").textContent=profile.email||currentUser?.email||"";
- $("profileRole").textContent=profile.role||"দেওয়া হয়নি";$("profileRoleShort").textContent=profile.role||"";
- $("profileBlood").textContent=profile.blood||"দেওয়া হয়নি";$("profilePhone").textContent=profile.phone||"দেওয়া হয়নি";$("profileAge").textContent=profile.age?profile.age+" বছর":"দেওয়া হয়নি";
- $("profilePhoto").src=profile.photo||"";
- $("headAvatar").innerHTML=profile.photo?`<img src="${profile.photo}" alt="প্রোফাইল">`:"👤";
- const total=works.reduce((s,w)=>s+Number(w.wage||0)-Number(w.cost||0),0);$("profileBalance").textContent=money(total);
-}
-function toggleEdit(){
- const box=$("editProfile");
- if(box.classList.contains("hidden")){
-  $("editName").value=profile.name||"";$("editEmail").value=profile.email||currentUser.email;$("editPhone").value=profile.phone||"";$("editAge").value=profile.age||"";
-  $("editRole").value=profile.role||"অফার ম্যান";$("editBlood").value=profile.blood||"";newPhoto=profile.photo||"";
-  $("editPhotoPreview").src=newPhoto;box.classList.remove("hidden");
- }else box.classList.add("hidden");
-}
-function previewPhoto(event){
- const file=event.target.files&&event.target.files[0];if(!file)return;
- if(!file.type.startsWith("image/"))return alert("একটি ছবি নির্বাচন করুন");
- const reader=new FileReader();
- reader.onload=()=>{
-  const img=new Image();img.onload=()=>{
-   const canvas=document.createElement("canvas"),max=320,scale=Math.min(1,max/Math.max(img.width,img.height));
-   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-   newPhoto=canvas.toDataURL("image/jpeg",0.65);$("editPhotoPreview").src=newPhoto;
-  };img.src=reader.result;
- };reader.readAsDataURL(file);
-}
-async function saveProfile(){
- const name=$("editName").value.trim(),phone=$("editPhone").value.trim(),age=$("editAge").value;
- if(!name)return alert("নাম লিখুন");
- if(age&&(Number(age)<1||Number(age)>120))return alert("সঠিক বয়স লিখুন");
- const updated={...profile,name,phone,age:age?Number(age):"",role:$("editRole").value,blood:$("editBlood").value,photo:newPhoto||""};
- try{
-  await db.collection("users").doc(currentUser.uid).set(updated,{merge:true});profile=updated;
-  $("welcome").textContent="স্বাগতম, "+profile.name;
-  $("workQuestion").textContent=profile.role==="অফার ম্যান"?"আজকে আপনি কয় ডজন অফার তৈরি করেছেন?":profile.role==="সোল ম্যান"?"আজকে আপনি কয় ডজন মাল বসিয়েছেন?":"আজকে আপনি কয় ডজন মাল ফিটিং করেছেন?";
-  $("editProfile").classList.add("hidden");updateProfileView();render();alert("প্রোফাইল আপডেট হয়েছে ✓");
- }catch(e){alert("প্রোফাইল সেভ হয়নি: "+friendlyError(e))}
-}
-function downloadReport(){
- const selected=$("reportMonth").value||currentMonth(),m=works.filter(w=>w.date&&w.date.startsWith(selected));
- const mw=m.reduce((s,w)=>s+Number(w.wage||0),0),mc=m.reduce((s,w)=>s+Number(w.cost||0),0),md=m.reduce((s,w)=>s+Number(w.qty||0),0);
- const rows=m.map((w,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(w.date)}</td><td>${escapeHTML(w.offerName||"নাম দেওয়া হয়নি")}</td><td>${escapeHTML(w.type||profile.role)}</td><td>${Number(w.qty)||0} ডজন</td><td>${money(w.wage)}</td><td>${money(w.cost)}</td><td>${money(Number(w.wage)-Number(w.cost))}</td></tr>`).join("");
- $("reportPrint").innerHTML=`<div class="print-head"><h1>Junied Note book</h1><p>মাসিক কাজ ও আয়ের বিস্তারিত প্রতিবেদন</p><p>প্রতিবেদনের মাস: ${escapeHTML(selected)}</p></div>
- <p><strong>নাম:</strong> ${escapeHTML(profile.name)} &nbsp; <strong>ফোন:</strong> ${escapeHTML(profile.phone||"উল্লেখ নেই")} &nbsp; <strong>কাজ:</strong> ${escapeHTML(profile.role)} &nbsp; <strong>রক্তের গ্রুপ:</strong> ${escapeHTML(profile.blood||"উল্লেখ নেই")}</p>
- <div class="print-summary"><div class="print-box"><small>মোট কাজের এন্ট্রি</small><strong>${m.length} টি</strong></div><div class="print-box"><small>মোট কাজের পরিমাণ</small><strong>${md} ডজন</strong></div><div class="print-box"><small>মোট মজুরি</small><strong>${money(mw)}</strong></div><div class="print-box"><small>মোট খরচ</small><strong>${money(mc)}</strong></div><div class="print-box" style="grid-column:1/-1"><small>খরচ বাদে অবশিষ্ট টাকা</small><strong>${money(mw-mc)}</strong></div></div>
- <h3>কাজ ও অফারের বিস্তারিত তালিকা</h3><table><thead><tr><th>নং</th><th>তারিখ</th><th>অফার / কাজের নাম</th><th>কাজের ধরন</th><th>পরিমাণ</th><th>মজুরি</th><th>খরচ</th><th>অবশিষ্ট</th></tr></thead><tbody>${rows||'<tr><td colspan="8" style="text-align:center">এই মাসে কোনো কাজের হিসাব নেই</td></tr>'}</tbody></table>
- <div class="print-footer"><span>তৈরির তারিখ: ${today()}</span><span>Developed by Junied Hossain</span></div>`;
- window.print();
-}
-async function logout(){
- if(!confirm("আপনি কি লগআউট করতে চান?"))return;
- try{await auth.signOut()}catch(e){alert(friendlyError(e))}
-}
-auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e=>console.warn("Persistence setting:",e));
-auth.onAuthStateChanged(async user=>{
- currentUser=user;
- if(user){await loadUserData()}
- else{profile=null;works=[];$("app").classList.add("hidden");$("auth").classList.remove("hidden");showLogin()}
-});
-</script>
-</body>
-</html>
+const firebaseConfig={apiKey:"AIzaSyDQeexRI_5fhafOZPAE3er4IKlUITJHuhY",authDomain:"junied-note-book.firebaseapp.com",databaseURL:"https://junied-note-book-default-rtdb.firebaseio.com",projectId:"junied-note-book",storageBucket:"junied-note-book.firebasestorage.app",messagingSenderId:"66604842839",appId:"1:66604842839:web:4cc1b2d3f0e9b24b96c812",measurementId:"G-0Y3MBDQJLN"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);let accountType='worker',user=null,profile=null,works=[],staff=[],requests=[],joins=[],selectedOwner=null,selectedFactoryName='',photoData='';
+const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};const monthNow=()=>today().slice(0,7);const money=n=>'৳'+Number(n||0).toLocaleString('en-US');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const normPhone=s=>String(s||'').replace(/[^0-9]/g,'');const status=s=>s==='accepted'?'<span class="status accepted">অনুমোদিত</span>':s==='rejected'?'<span class="status rejected">বাতিল</span>':'<span class="status pending">অপেক্ষমাণ</span>';
+function msg(t){$('authStatus').textContent=t||''}function pickAccount(t){accountType=t;$('workerRole').classList.toggle('selected',t==='worker');$('ownerRole').classList.toggle('selected',t==='owner');$('factoryField').classList.toggle('hidden',t!=='owner');$('workerTypeField').classList.toggle('hidden',t!=='worker');$('nameLabel').textContent=t==='owner'?'মহাজনের নাম':'আপনার নাম'}function showLogin(){$('signup').classList.add('hidden');$('login').classList.remove('hidden');msg('')}function showSignup(){$('login').classList.add('hidden');$('signup').classList.remove('hidden');msg('')}
+function friendly(e){let c=e?.code||'';if(c.includes('email-already-in-use'))return'এই Gmail দিয়ে অ্যাকাউন্ট আছে। লগইন করুন।';if(c.includes('weak-password'))return'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।';if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return'Gmail অথবা পাসওয়ার্ড সঠিক নয়।';if(c.includes('permission-denied'))return'Firestore Rules ঠিকমতো সেট করা নেই।';if(c.includes('already-exists'))return'এই ফোন নম্বর দিয়ে কারখানা নিবন্ধিত আছে।';return e?.message||'সমস্যা হয়েছে। আবার চেষ্টা করুন।'}
+async function register(){let name=$('regName').value.trim(),email=$('regEmail').value.trim().toLowerCase(),phone=normPhone($('regPhone').value),pass=$('regPass').value,factory=$('regFactory').value.trim();if(!name||!email||!phone||!pass||(accountType==='owner'&&!factory))return alert('সব প্রয়োজনীয় তথ্য পূরণ করুন।');if(phone.length<10||phone.length>13)return alert('সঠিক ফোন নম্বর লিখুন।');if(pass.length<6)return alert('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');msg('অ্যাকাউন্ট তৈরি হচ্ছে...');try{const cred=await auth.createUserWithEmailAndPassword(email,pass);const p={name,email,phone,age:'',blood:'',photo:'',accountType,role:accountType==='owner'?'মহাজন':$('regType').value,factoryName:factory,createdAt:firebase.firestore.FieldValue.serverTimestamp()};await db.collection('users').doc(cred.user.uid).set(p);if(accountType==='owner'){await db.collection('factories').doc(cred.user.uid).set({ownerUid:cred.user.uid,ownerName:name,factoryName:factory,phone,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection('phoneIndex').doc(phone).set({ownerUid:cred.user.uid,factoryName:factory,ownerName:name,phone});}user=cred.user;profile=p;await loadData()}catch(e){msg('');alert(friendly(e))}}
+async function loginUser(){let email=$('loginEmail').value.trim().toLowerCase(),pass=$('loginPass').value;if(!email||!pass)return alert('Gmail ও পাসওয়ার্ড লিখুন');msg('লগইন হচ্ছে...');try{await auth.signInWithEmailAndPassword(email,pass)}catch(e){msg('');alert(friendly(e))}}
+async function loadData(){if(!user)return;try{let snap=await db.collection('users').doc(user.uid).get();if(!snap.exists)throw Error('ব্যবহারকারীর প্রোফাইল পাওয়া যায়নি');profile=snap.data();if(profile.accountType==='owner'){let ss=await db.collection('factories').doc(user.uid).collection('staff').get();staff=ss.docs.map(d=>({id:d.id,...d.data()}));let rr=await db.collection('factories').doc(user.uid).collection('requests').get();requests=rr.docs.map(d=>({id:d.id,...d.data()}));works=[]}else{let ws=await db.collection('users').doc(user.uid).collection('works').orderBy('date','desc').get();works=ws.docs.map(d=>({id:d.id,...d.data()}));await loadJoins()}$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('workDate').value=today();$('month').value=monthNow();$('welcome').textContent=(profile.accountType==='owner'?(profile.factoryName||profile.name):profile.name)+' — '+(profile.accountType==='owner'?'মহাজন':'কারিগর');$('headPhoto').innerHTML=profile.photo?`<img src="${profile.photo}" alt="ছবি">`:'👤';$('balanceLabel').textContent=profile.accountType==='owner'?'কারখানার হিসাব':'বর্তমান ব্যালেন্স';buildNav();updateProfile();render();if(profile.accountType==='owner'){renderStaff();renderRequests()}}catch(e){alert('ডেটা লোড হয়নি: '+friendly(e))}}
+async function loadJoins(){joins=[];try{let q=await db.collectionGroup('requests').where('workerUid','==',user.uid).get();joins=q.docs.map(d=>({id:d.id,ownerUid:d.ref.parent.parent.id,...d.data()}))}catch(e){console.warn(e)}}
+function buildNav(){let owner=profile.accountType==='owner';let items=owner?[['homePage','🏠','হোম'],['staffPage','👷','কর্মী'],['requestsPage','📨','অনুরোধ'],['ownerLedgerPage','📊','হিসাব'],['profilePage','👤','প্রোফাইল']]:[['homePage','🏠','হোম'],['historyPage','📋','তালিকা'],['addPage','＋','কাজ যোগ'],['findPage','🔎','মহাজন'],['reportPage','📅','মাসিক'],['profilePage','👤','প্রোফাইল']];$('nav').innerHTML=items.map(([p,i,t])=>`<button class="nav-btn" onclick="showPage('${p}',this)"><b>${i}</b>${t}</button>`).join('');$('nav').firstElementChild.classList.add('active')}
+function showPage(p,btn){let pages=['homePage','addPage','historyPage','reportPage','profilePage','staffPage','requestsPage','findPage','ownerLedgerPage'];pages.forEach(x=>$(x).classList.add('hidden'));$(p).classList.remove('hidden');document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{let b=[...document.querySelectorAll('.nav-btn')].find(x=>x.getAttribute('onclick')?.includes("'"+p+"'"));b?.classList.add('active')}if(p==='findPage')renderJoins();if(p==='staffPage')renderStaff();if(p==='requestsPage')renderRequests();if(p==='ownerLedgerPage')renderOwnerLedgers();render();window.scrollTo(0,0)}
+function workHTML(w,canDelete=false){return `<div class="item"><div><strong>${esc(w.offerName||'কাজ')} · ${Number(w.qty)||0} ডজন</strong><small>${esc(w.date||'')} · মজুরি ${money(w.wage)} · খরচ ${money(w.cost)}</small></div><div style="text-align:right"><div class="money">${money(Number(w.wage)-Number(w.cost))}</div>${canDelete?`<button class="danger" style="padding:5px 8px;font-size:10px;margin-top:5px" onclick="deleteWork('${w.id}')">মুছুন</button>`:''}</div></div>`}
+function render(){if(!profile)return;let wage=works.reduce((s,w)=>s+Number(w.wage||0),0),cost=works.reduce((s,w)=>s+Number(w.cost||0),0),qty=works.reduce((s,w)=>s+Number(w.qty||0),0),m=works.filter(w=>(w.date||'').startsWith(monthNow()));$('balance').textContent=money(wage-cost);$('totalWage').textContent=money(wage);$('totalCost').textContent=money(cost);$('totalQty').textContent=qty+' ডজন';$('monthQty').textContent=m.reduce((s,w)=>s+Number(w.qty||0),0)+' ডজন';$('recent').innerHTML=works.slice(0,4).map(w=>workHTML(w)).join('')||'<div class="empty">এখনো কোনো কাজ যোগ করা হয়নি</div>';$('history').innerHTML=works.map(w=>workHTML(w,true)).join('')||'<div class="empty">কোনো হিসাব নেই</div>';let sel=$('month').value||monthNow(),mw=works.filter(w=>(w.date||'').startsWith(sel)),a=mw.reduce((s,w)=>s+Number(w.wage||0),0),c=mw.reduce((s,w)=>s+Number(w.cost||0),0);$('mEntries').textContent=mw.length+' টি';$('mQty').textContent=mw.reduce((s,w)=>s+Number(w.qty||0),0)+' ডজন';$('mWage').textContent=money(a);$('mCost').textContent=money(c);$('mBalance').textContent=money(a-c);$('monthList').innerHTML=mw.map(w=>workHTML(w)).join('')||'<div class="empty">এই মাসে কোনো কাজ নেই</div>'}
+async function saveWork(){let qty=Number($('qty').value),wage=Number($('wage').value),cost=Number($('cost').value||0),date=$('workDate').value,offerName=$('offer').value.trim();if(!qty||qty<0||wage<0||!date||!Number.isFinite(wage))return alert('কাজের পরিমাণ, মজুরি ও তারিখ দিন।');let data={qty,wage,cost,date,offerName,note:$('note').value.trim(),createdAt:firebase.firestore.FieldValue.serverTimestamp()};try{let wr=db.collection('users').doc(user.uid).collection('works');let ref=await wr.add(data);works.unshift({id:ref.id,...data});for(const j of joins.filter(x=>x.status==='accepted')){await db.collection('factories').doc(j.ownerUid).collection('workers').doc(user.uid).collection('works').doc(ref.id).set({...data,workerUid:user.uid,workerName:profile.name,workerPhone:profile.phone})}['qty','wage','cost','offer','note'].forEach(id=>$(id).value='');$('cost').value='0';$('workDate').value=today();render();showPage('homePage');alert('হিসাব সেভ হয়েছে ✓')}catch(e){alert('সেভ হয়নি: '+friendly(e))}}
+async function deleteWork(id){if(!confirm('এই হিসাব মুছবেন?'))return;try{await db.collection('users').doc(user.uid).collection('works').doc(id).delete();works=works.filter(w=>w.id!==id);render()}catch(e){alert(friendly(e))}}
+function updateProfile(){if(!profile)return;$('profileName').textContent=profile.accountType==='owner'?(profile.factoryName||profile.name):profile.name;$('profileEmail').textContent=profile.email;$('profileRole').textContent=profile.accountType==='owner'?'মহাজন · '+(profile.factoryName||''):'কারিগর · '+(profile.role||'');$('profilePhone').textContent=profile.phone||'দেওয়া হয়নি';$('profileAge').textContent=profile.age?profile.age+' বছর':'দেওয়া হয়নি';$('profileBlood').textContent=profile.blood||'দেওয়া হয়নি';$('profileKind').textContent=profile.accountType==='owner'?'মহাজন':'কারিগর';$('profilePhoto').src=profile.photo||'';$('headPhoto').innerHTML=profile.photo?`<img src="${profile.photo}" alt="ছবি">`:'👤';$('editFactoryField').classList.toggle('hidden',profile.accountType!=='owner')}
+function toggleEdit(){let b=$('editBox');if(b.classList.contains('hidden')){$('editName').value=profile.name||'';$('editPhone').value=profile.phone||'';$('editAge').value=profile.age||'';$('editBlood').value=profile.blood||'';$('editFactory').value=profile.factoryName||'';photoData=profile.photo||'';$('photoPreview').src=photoData;b.classList.remove('hidden')}else b.classList.add('hidden')}
+function previewPhoto(ev){let f=ev.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('ছবি নির্বাচন করুন');if(f.size>8*1024*1024)return alert('ছবিটি ৮ MB-এর ছোট করুন');let rd=new FileReader();rd.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,420/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);photoData=c.toDataURL('image/jpeg',.68);$('photoPreview').src=photoData};im.src=rd.result};rd.readAsDataURL(f)}
+async function saveProfile(){let name=$('editName').value.trim(),phone=normPhone($('editPhone').value),age=$('editAge').value,factoryName=$('editFactory').value.trim();if(!name||!phone)return alert('নাম ও ফোন নম্বর দিন');if(age&&(Number(age)<1||Number(age)>120))return alert('সঠিক বয়স দিন');let next={...profile,name,phone,age:age?Number(age):'',blood:$('editBlood').value,photo:photoData||'',factoryName};try{await db.collection('users').doc(user.uid).set(next,{merge:true});if(profile.accountType==='owner'){await db.collection('factories').doc(user.uid).set({ownerName:name,factoryName,phone},{merge:true});if(phone!==profile.phone){await db.collection('phoneIndex').doc(profile.phone).delete().catch(()=>{});await db.collection('phoneIndex').doc(phone).set({ownerUid:user.uid,factoryName,ownerName:name,phone})}}profile=next;updateProfile();$('editBox').classList.add('hidden');alert('প্রোফাইল আপডেট হয়েছে ✓')}catch(e){alert(friendly(e))}}
+async function compressFile(file){return new Promise((resolve,reject)=>{if(!file)return resolve('');let r=new FileReader();r.onerror=reject;r.onload=()=>{let im=new Image();im.onerror=reject;im.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,360/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.62))};im.src=r.result};r.readAsDataURL(file)})}
+async function addStaff(){let name=$('staffName').value.trim(),phone=normPhone($('staffPhone').value),age=$('staffAge').value,role=$('staffType').value;if(!name||!phone)return alert('কর্মীর নাম ও ফোন দিন');try{let photo=await compressFile($('staffPhoto').files?.[0]);let ref=await db.collection('factories').doc(user.uid).collection('staff').add({name,phone,age:age?Number(age):'',role,photo,createdAt:firebase.firestore.FieldValue.serverTimestamp()});staff.push({id:ref.id,name,phone,age,role,photo});['staffName','staffPhone','staffAge','staffPhoto'].forEach(x=>$(x).value='');renderStaff();alert('কর্মীর প্রোফাইল যোগ হয়েছে ✓')}catch(e){alert('কর্মী যোগ হয়নি: '+friendly(e))}}
+function renderStaff(){if(!$('staffList'))return;$('staffList').innerHTML=staff.map(s=>`<div class="item"><div class="photo-label">${s.photo?`<img class="photo" style="width:42px;height:42px" src="${s.photo}">`:'👤'}<div><strong>${esc(s.name)}</strong><small>${esc(s.phone)} · ${esc(s.role||'')}</small></div></div><button class="soft" onclick="viewStaff('${s.id}')">হিসাব</button></div>`).join('')||'<div class="empty">এখনো কর্মী যোগ করা হয়নি</div>'}
+async function viewStaff(id){let s=staff.find(x=>x.id===id);if(!s)return;let snap=await db.collection('factories').doc(user.uid).collection('staff').doc(id).collection('works').orderBy('date','desc').get();let ws=snap.docs.map(d=>({id:d.id,...d.data()}));let total=ws.reduce((n,w)=>n+Number(w.wage||0)-Number(w.cost||0),0);$('ownerLedger').innerHTML=`<h3>${esc(s.name)} — ${esc(s.phone)}</h3><p class="muted">${esc(s.role||'')} · বয়স ${esc(s.age||'উল্লেখ নেই')} · মোট ব্যালেন্স ${money(total)}</p><div class="card"><b>এই কর্মীর কাজ যোগ করুন</b><div class="field"><label>পরিমাণ (ডজন)</label><input id="swQty" type="number" min="0.1" step="0.1"></div><div class="field"><label>কাজের নাম</label><input id="swName"></div><div class="field"><label>মজুরি</label><input id="swWage" type="number" min="0"></div><div class="field"><label>খরচ</label><input id="swCost" type="number" min="0" value="0"></div><div class="field"><label>তারিখ</label><input id="swDate" type="date" value="${today()}"></div><button class="primary" onclick="addStaffWork('${id}')">হিসাব সেভ করুন</button></div><b>কাজের ইতিহাস</b>${ws.map(w=>workHTML(w,true)).join('')||'<div class="empty">কোনো হিসাব নেই</div>'}`;showPage('ownerLedgerPage')}
+async function addStaffWork(id){let qty=Number($('swQty').value),wage=Number($('swWage').value),cost=Number($('swCost').value||0),date=$('swDate').value,offerName=$('swName').value.trim();if(!qty||!date||wage<0)return alert('পরিমাণ, মজুরি ও তারিখ দিন');try{await db.collection('factories').doc(user.uid).collection('staff').doc(id).collection('works').add({qty,wage,cost,date,offerName,createdAt:firebase.firestore.FieldValue.serverTimestamp()});alert('হিসাব যোগ হয়েছে');viewStaff(id)}catch(e){alert(friendly(e))}}
+function renderRequests(){if(!$('requestList'))return;$('requestList').innerHTML=requests.map(r=>`<div class="item"><div><strong>${esc(r.workerName||'কারিগর')}</strong><small>${esc(r.workerPhone||'')} · ${esc(r.workerEmail||'')}</small>${status(r.status)}</div>${r.status==='pending'?`<div><button class="green-btn" onclick="decideRequest('${r.id}','accepted')">গ্রহণ</button> <button class="danger" onclick="decideRequest('${r.id}','rejected')">বাতিল</button></div>`:''}</div>`).join('')||'<div class="empty">কোনো অনুরোধ আসেনি</div>'}
+async function decideRequest(workerUid,state){let r=requests.find(x=>x.id===workerUid);if(!r)return;try{await db.collection('factories').doc(user.uid).collection('requests').doc(workerUid).update({status:state,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});if(state==='accepted'){await db.collection('factories').doc(user.uid).collection('members').doc(workerUid).set({workerUid,workerName:r.workerName,workerPhone:r.workerPhone,factoryName:r.factoryName||'',status:'accepted',joinedAt:firebase.firestore.FieldValue.serverTimestamp()})}r.status=state;renderRequests();alert(state==='accepted'?'কারিগরকে যুক্ত করা হয়েছে ✓':'অনুরোধ বাতিল করা হয়েছে')}catch(e){alert(friendly(e))}}
+async function findFactory(){let phone=normPhone($('findPhone').value);if(!phone)return alert('ফোন নম্বর দিন');$('findResult').innerHTML='<p class="muted">খোঁজা হচ্ছে...</p>';try{let s=await db.collection('phoneIndex').doc(phone).get();if(!s.exists){$('findResult').innerHTML='<div class="empty">এই নম্বরে কোনো কারখানা পাওয়া যায়নি</div>';return}let f=s.data();selectedOwner=f.ownerUid;selectedFactoryName=f.factoryName||'কারখানা';$('findResult').innerHTML=`<div class="search-result"><b>🏭 ${esc(f.factoryName)}</b><p class="muted">মহাজন: ${esc(f.ownerName)} · ${esc(f.phone)}</p><button class="primary" onclick="sendJoinRequest()">যোগদানের অনুরোধ পাঠান</button></div>`}catch(e){$('findResult').innerHTML='<div class="empty">খুঁজতে সমস্যা হয়েছে: '+esc(friendly(e))+'</div>'}}
+async function sendJoinRequest(){if(!selectedOwner)return;try{let ref=db.collection('factories').doc(selectedOwner).collection('requests').doc(user.uid),old=await ref.get(),data={workerUid:user.uid,workerName:profile.name,workerPhone:profile.phone,workerEmail:profile.email,factoryName:selectedFactoryName,status:'pending',updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(old.exists&&old.data().status!=='rejected'){alert(old.data().status==='accepted'?'আপনি ইতিমধ্যে এই কারখানার সঙ্গে যুক্ত আছেন।':'আপনার অনুরোধ আগে থেকেই অপেক্ষমাণ।');return}if(old.exists)await ref.update(data);else await ref.set({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp()});alert('অনুরোধ পাঠানো হয়েছে ✓');await loadJoins();renderJoins()}catch(e){alert(friendly(e))}}
+function renderJoins(){if(!$('myJoins'))return;$('myJoins').innerHTML=joins.map(j=>`<div class="item"><div><strong>${esc(j.factoryName||'কারখানা')}</strong><small>মহাজন UID: ${esc(j.ownerUid)}</small></div>${status(j.status)}</div>`).join('')||'<div class="empty">এখনো কোনো কারখানায় যোগদানের অনুরোধ নেই</div>'}
+async function renderOwnerLedgers(){if(profile.accountType!=='owner')return;let members=[];try{let m=await db.collection('factories').doc(user.uid).collection('members').get();members=m.docs.map(d=>({id:d.id,...d.data()}))}catch(e){}let html='';for(const m of members){html+=`<div class="item"><div><strong>${esc(m.workerName||'কারিগর')}</strong><small>${esc(m.workerPhone||'')}</small></div><button class="soft" onclick="viewLinkedWorker('${m.id}','${esc(m.workerName||'কারিগর')}')">হিসাব দেখুন</button></div>`}$('ownerLedger').innerHTML=html||'<div class="empty">অনুমোদিত কোনো কারিগর নেই। অনুরোধ গ্রহণ করলে এখানে দেখা যাবে।</div>'}
+async function viewLinkedWorker(uid,name){try{let s=await db.collection('factories').doc(user.uid).collection('workers').doc(uid).collection('works').orderBy('date','desc').get();let ws=s.docs.map(d=>({id:d.id,...d.data()}));let total=ws.reduce((a,w)=>a+Number(w.wage||0)-Number(w.cost||0),0);$('ownerLedger').innerHTML=`<div class="row"><b>${esc(name)}-এর হিসাব</b><button class="soft" onclick="renderOwnerLedgers()">ফিরে যান</button></div><p class="muted">মোট ব্যালেন্স: ${money(total)}</p>${ws.map(w=>workHTML(w)).join('')||'<div class="empty">কারিগর এখনো কাজ যোগ করেনি</div>'}`}catch(e){alert(friendly(e))}}
+function printReport(){let sel=$('month').value||monthNow(),arr=works.filter(w=>(w.date||'').startsWith(sel)),w=arr.reduce((a,x)=>a+Number(x.wage||0),0),c=arr.reduce((a,x)=>a+Number(x.cost||0),0),q=arr.reduce((a,x)=>a+Number(x.qty||0),0);$('printArea').innerHTML=`<h1>Worker Note</h1><p>মাসিক কাজের প্রতিবেদন · ${esc(sel)}</p><p>নাম: ${esc(profile.name)} | ফোন: ${esc(profile.phone)}</p><p>মোট কাজ: ${q} ডজন | মজুরি: ${money(w)} | খরচ: ${money(c)} | অবশিষ্ট: ${money(w-c)}</p><table><thead><tr><th>তারিখ</th><th>কাজ</th><th>ডজন</th><th>মজুরি</th><th>খরচ</th><th>অবশিষ্ট</th></tr></thead><tbody>${arr.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.offerName)}</td><td>${x.qty}</td><td>${money(x.wage)}</td><td>${money(x.cost)}</td><td>${money(Number(x.wage)-Number(x.cost))}</td></tr>`).join('')}</tbody></table><div class="print-foot">Developed by Junied Hossain</div>`;window.print()}
+async function logout(){if(confirm('লগআউট করবেন?'))await auth.signOut()}auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.warn);auth.onAuthStateChanged(async u=>{user=u;if(u){await loadData()}else{profile=null;works=[];$('app').classList.add('hidden');$('auth').classList.remove('hidden');showLogin()}});
+</script></body></html>
